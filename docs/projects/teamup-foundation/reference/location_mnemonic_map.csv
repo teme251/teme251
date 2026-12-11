@@ -1,0 +1,5 @@
+mnemonic,canonical_location_id,location_name,brand
+SMP-AIR,SAMPLE_AIRPORT,Sample Airport,Brand A
+SMP-CITY-A,SAMPLE_CITY,Sample City Center,Brand A
+SMP-CITY-B,SAMPLE_CITY,Sample City Center,Brand B
+SMP-CITY-C,SAMPLE_CITY,Sample City Center,Brand C
