@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>TeamUP | Coaching Workspace Demo</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#69758a;--line:#e4e9f1;--nav:#111a2b;--nav2:#1b2940;--accent:#4b78d1;--accent2:#eaf0ff;--green:#168768;--amber:#b7791f;--red:#c14f55;--shadow:0 10px 30px rgba(28,43,70,.07);--radius:15px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.demo-banner{background:#17253c;color:#dbe6fb;text-align:center;padding:8px 14px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}aside{background:var(--nav);color:#e7edf8;padding:25px 16px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.brand-mark{width:37px;height:37px;border-radius:11px;background:linear-gradient(145deg,#75a0fa,#385fb7);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}.brand strong{display:block;font-size:16px;letter-spacing:.02em}.brand small{color:#8ea0bd;font-size:10px;letter-spacing:.16em;text-transform:uppercase}.nav-label{color:#7587a4;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:0 12px;margin-bottom:5px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aebbd0;text-align:left;padding:11px 13px;border-radius:10px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button:hover,.nav button.active{background:var(--nav2);color:#fff}.nav button.active{box-shadow:inset 3px 0 #83a8ff}.nav .ico{width:20px;text-align:center;color:#92a7ca}.side-note{margin-top:auto;padding:14px;border:1px solid #293952;border-radius:12px;color:#a7b6cd;font-size:11px}.side-note strong{display:block;color:#e5edf9;margin-bottom:5px}.main{min-width:0;padding:0 30px 40px}.topbar{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);margin-bottom:26px}.eyebrow{font-size:10px;color:#72809a;letter-spacing:.15em;text-transform:uppercase;font-weight:700}.topbar h1{font-size:25px;letter-spacing:-.04em;margin:4px 0 0}.top-actions{display:flex;align-items:center;gap:12px}.role-wrap{display:grid;gap:3px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.role-wrap select{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 30px 9px 11px;color:var(--ink);font-size:12px;min-width:170px}.scope-pill{border:1px solid #d9e3f8;background:#f0f5ff;color:#365ca5;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:700}.content{max-width:1440px;margin:auto}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px}.intro h2{font-size:19px;margin:0 0 4px;letter-spacing:-.025em}.intro p{color:var(--muted);margin:0;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:#344158;padding:9px 13px;border-radius:9px;font-size:12px;font-weight:700}.btn:hover{border-color:#9db5e9;color:#315ca8}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:#365fb3}.btn.soft{background:var(--accent2);border-color:#dbe5fb;color:#315ca8}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:17px}.card,.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.kpi{padding:17px 18px}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.kpi .val{font-size:29px;font-weight:800;letter-spacing:-.05em;margin:7px 0 2px}.kpi .sub{color:var(--muted);font-size:10px}.kpi-icon{width:31px;height:31px;display:grid;place-items:center;background:#eff4ff;border-radius:9px;color:#456fc3}.grid-main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.9fr);gap:16px;margin-bottom:17px}.card{padding:18px 19px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.card-head h3{margin:0;font-size:14px}.card-head small{color:var(--muted);font-size:10px}.trend{width:100%;height:190px}.trend text{font-size:10px;fill:#8a96aa}.legend{display:flex;gap:16px;color:var(--muted);font-size:10px;margin-top:7px}.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#527ed7;margin-right:6px}.legend span+span:before{background:#27a383}.priority{display:grid;gap:10px}.priority-item{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:11px}.priority-item .dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none;background:var(--amber)}.priority-item.high .dot{background:var(--red)}.priority-item strong{display:block;font-size:12px}.priority-item small{color:var(--muted);font-size:10px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th{text-align:left;color:#8591a4;font-size:9px;text-transform:uppercase;letter-spacing:.11em;padding:10px;border-bottom:1px solid var(--line)}td{padding:12px 10px;border-bottom:1px solid #edf0f5;font-size:11px;color:#536078}tbody tr{cursor:pointer}tbody tr:hover{background:#f8faff}td strong{display:block;color:#26334b;font-size:12px}.score{font-weight:800;color:#273a60}.status{display:inline-block;padding:4px 8px;border-radius:99px;font-size:9px;font-weight:800}.status.good{background:#e8f7f1;color:#147653}.status.watch{background:#fff5e3;color:#996312}.status.risk{background:#fff0f0;color:#b4414b}.page-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.search{border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-width:220px;background:#fff}.list-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.person-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;cursor:pointer}.person-card:hover{border-color:#9bb5eb;box-shadow:var(--shadow)}.person-head{display:flex;align-items:center;gap:10px}.avatar{width:35px;height:35px;border-radius:50%;background:#eaf0ff;color:#365fae;display:grid;place-items:center;font-weight:800;font-size:11px}.person-head strong{display:block;font-size:12px}.person-head small{color:var(--muted);font-size:10px}.person-stats{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.person-stats span{font-size:10px;color:var(--muted)}.person-stats b{display:block;color:#293954;font-size:15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field label{font-size:10px;color:#6c7890;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px 11px;color:var(--ink);font-size:12px}.field textarea{min-height:80px;resize:vertical}.field.full{grid-column:1/-1}.checklist{display:grid;gap:8px}.check{display:flex;gap:9px;align-items:flex-start;background:#f8faff;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:11px;color:#526079}.check input{accent-color:var(--accent);margin-top:2px}.goal{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.goal-head{display:flex;justify-content:space-between;gap:10px}.goal-head strong{font-size:12px}.goal-head span{font-size:10px;color:var(--muted)}.bar{height:7px;border-radius:99px;background:#edf1f7;overflow:hidden;margin:12px 0 6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4775ce,#31a486);border-radius:99px}.goal small{color:var(--muted);font-size:10px}.task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:11px}.task input{accent-color:var(--accent)}.task.done span{text-decoration:line-through;color:#98a2b2}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}.modal-backdrop{position:fixed;inset:0;background:rgba(13,23,39,.56);display:grid;place-items:center;padding:18px;z-index:10}.modal{background:#fff;width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:17px;padding:22px;box-shadow:0 30px 80px #08132655}.modal h2{font-size:18px;margin:0 0 4px}.modal p{font-size:11px;color:var(--muted);margin:0 0 16px}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.close{border:0;background:#f0f3f8;border-radius:8px;width:30px;height:30px;color:#526079;font-size:18px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.note{color:var(--muted);font-size:10px}.callout{background:#f3f7ff;border:1px solid #dce7fb;border-radius:11px;padding:12px;color:#405d92;font-size:11px}.footer-note{margin-top:22px;color:#8994a6;font-size:10px;text-align:center}
+@media(max-width:1000px){.app{grid-template-columns:205px minmax(0,1fr)}.main{padding:0 20px 30px}.kpis{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}}
+@media(max-width:700px){.app{display:block}aside{padding:14px;gap:13px}.brand{padding:0 4px}.nav-label,.side-note{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.main{padding:0 13px 25px}.topbar{align-items:flex-start;padding:16px 0;flex-direction:column}.topbar h1{font-size:21px}.top-actions{width:100%;flex-wrap:wrap}.intro{align-items:flex-start;flex-direction:column}.kpis{gap:8px}.kpi{padding:13px}.kpi .val{font-size:24px}.page-grid,.list-cards,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.search{width:100%}}
+</style>
+</head>
+<body>
+<div class="demo-banner">Portfolio demonstration · fictional sample data · no live employer systems connected</div>
+<div class="app">
+<aside>
+  <div class="brand"><div class="brand-mark">T</div><div><strong>TeamUP</strong><small>Coaching workspace</small></div></div>
+  <div><div class="nav-label">Workspace</div><nav class="nav" aria-label="Demo navigation">
+    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+    <button data-page="people"><span class="ico">♙</span>People</button>
+    <button data-page="observations"><span class="ico">◎</span>Observations</button>
+    <button data-page="coaching"><span class="ico">✳</span>Coaching</button>
+    <button data-page="goals"><span class="ico">◷</span>Goals & follow-ups</button>
+  </nav></div>
+  <div class="side-note"><strong>Demo environment</strong>Role selection simulates scoped views. Changes to observations, coaching, and tasks are temporary and reset when the page is refreshed.</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div><div class="eyebrow">TEAMUP / PERFORMANCE INTELLIGENCE</div><h1 id="pageTitle">Team overview</h1></div>
+    <div class="top-actions"><label class="role-wrap">View as<select id="roleSelect"><option>Executive</option><option>Regional Manager</option><option>City Manager</option><option>Airport Manager</option><option>Operations Manager</option></select></label><span class="scope-pill" id="scopePill">Network scope</span></div>
+  </header>
+  <section class="content" id="view"></section>
+  <div class="footer-note">Synthetic portfolio demo · Deterministic coaching suggestions · Not a production HR or employee system</div>
+</main>
+</div>
+<div id="modalRoot"></div>
+<script>
+const employees=[
+{id:1,name:"Jordan Lee",region:"East",city:"Metro North",station:"Metro North Hub",team:"Operations",nps:84,csi:92,behavior:89,observations:3,trend:"Improving",status:"Strong",gap:"Upgrade explanation"},
+{id:2,name:"Maya Patel",region:"East",city:"Harbor City",station:"Harbor City Hub",team:"Counter Sales",nps:77,csi:88,behavior:91,observations:2,trend:"Stable",status:"Strong",gap:"Product knowledge"},
+{id:3,name:"Alex Rivera",region:"Central",city:"Pine Valley",station:"Pine Valley Hub",team:"Operations",nps:64,csi:79,behavior:72,observations:1,trend:"Needs attention",status:"Coach",gap:"Closing confidence"},
+{id:4,name:"Casey Morgan",region:"East",city:"Metro North",station:"Metro North Hub",team:"Counter Sales",nps:58,csi:73,behavior:68,observations:2,trend:"Needs attention",status:"Coach",gap:"Clear cost explanation"},
+{id:5,name:"Taylor Brooks",region:"West",city:"Canyon Point",station:"Canyon Point Hub",team:"Operations",nps:90,csi:95,behavior:93,observations:4,trend:"Improving",status:"Strong",gap:"Peer mentoring"},
+{id:6,name:"Sam Chen",region:"East",city:"Harbor City",station:"Harbor City Hub",team:"Operations",nps:81,csi:89,behavior:86,observations:3,trend:"Stable",status:"Strong",gap:"Consistent close"},
+{id:7,name:"Avery Jones",region:"Central",city:"Pine Valley",station:"Pine Valley Hub",team:"Counter Sales",nps:71,csi:83,behavior:78,observations:2,trend:"Stable",status:"On track",gap:"Product comparison"},
+{id:8,name:"Riley Davis",region:"East",city:"Metro North",station:"Metro North Hub",team:"Operations",nps:69,csi:82,behavior:74,observations:1,trend:"Improving",status:"On track",gap:"Needs discovery"},
+{id:9,name:"Quinn Taylor",region:"West",city:"Canyon Point",station:"Canyon Point Hub",team:"Counter Sales",nps:75,csi:86,behavior:81,observations:2,trend:"Stable",status:"On track",gap:"Protection options"}
+];
+const roleScopes={
+"Executive":{label:"Network scope",filter:()=>true},
+"Regional Manager":{label:"East Region",filter:e=>e.region==="East"},
+"City Manager":{label:"Metro North city",filter:e=>e.city==="Metro North"},
+"Airport Manager":{label:"Metro North Hub",filter:e=>e.station==="Metro North Hub"},
+"Operations Manager":{label:"Metro North operations",filter:e=>e.station==="Metro North Hub"&&e.team==="Operations"}
+};
+let page="overview",role="Executive",search="",selected=1;
+let observations=[
+{employee:3,date:"2026-12-08",type:"Service interaction",checks:3,notes:"Needs a more consistent closing question."},
+{employee:4,date:"2026-12-07",type:"Cost transparency",checks:2,notes:"Review total-cost explanation before payment."},
+{employee:1,date:"2026-12-06",type:"Upgrade conversation",checks:4,notes:"Clear and customer-led recommendation."}
+];
+let coachings=[
+{employee:4,date:"2026-12-09",focus:"Clear cost explanation",next:"Practice a concise total-cost walkthrough on the next three interactions.",status:"Follow-up due"},
+{employee:3,date:"2026-12-08",focus:"Closing confidence",next:"Use a consistent recap and confirm understanding before closing.",status:"In progress"}
+];
+let tasks=[
+{id:1,title:"Review Casey's cost-transparency observation",owner:"Operations Manager",due:"Dec 12",done:false},
+{id:2,title:"Complete Jordan's upgrade-conversation follow-up",owner:"Airport Manager",due:"Dec 13",done:false},
+{id:3,title:"Share product-knowledge best practice with team",owner:"City Manager",due:"Dec 15",done:true}
+];
+const goals=[
+{title:"Improve clear cost explanations",owner:"Metro North team",progress:72,target:"Target: 85% observation consistency"},
+{title:"Strengthen product knowledge",owner:"East Region",progress:84,target:"Target: 90% knowledge score"},
+{title:"Close coaching follow-ups on time",owner:"Manager group",progress:66,target:"Target: 90% completion"}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function scoped(){return employees.filter(roleScopes[role].filter)}
+function avg(list,key){return list.length?Math.round(list.reduce((s,e)=>s+e[key],0)/list.length):0}
+function statusClass(s){return s==="Strong"?"good":s==="Coach"?"risk":"watch"}
+function initials(name){return name.split(" ").map(x=>x[0]).join("")}
+function pageTitle(){return ({overview:"Team overview",people:"People & performance",observations:"Observation workspace",coaching:"Coaching plans",goals:"Goals & follow-ups"})[page]}
+function setPage(p){page=p;render()}
+function personOptions(){return scoped().map(e=>'<option value="'+e.id+'">'+esc(e.name)+'</option>').join("")}
+function render(){
+$("pageTitle").textContent=pageTitle();$("scopePill").textContent=roleScopes[role].label;
+document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+$("view").innerHTML=page==="overview"?overview():page==="people"?peopleView():page==="observations"?observationsView():page==="coaching"?coachingView():goalsView();
+}
+function overview(){
+const rows=scoped(),nps=avg(rows,"nps"),csi=avg(rows,"csi"),behavior=avg(rows,"behavior");
+const open=coachings.filter(c=>!["Complete"].includes(c.status)&&rows.some(e=>e.id===c.employee)).length;
+const coverage=rows.length?Math.round(rows.filter(e=>e.observations>0).length/rows.length*100):0;
+const priorities=rows.filter(e=>e.nps<70||e.behavior<75).sort((a,b)=>a.nps-b.nps).slice(0,4);
+const table=rows.slice().sort((a,b)=>a.nps-b.nps).map(e=>'<tr data-person="'+e.id+'"><td><strong>'+esc(e.name)+'</strong><span>'+esc(e.station)+'</span></td><td>'+esc(e.team)+'</td><td><b class="score">'+e.nps+'</b></td><td>'+e.csi+'</td><td>'+e.behavior+'</td><td><span class="status '+statusClass(e.status)+'">'+e.status+'</span></td></tr>').join("");
+return '<div class="intro"><div><h2>Performance at a glance</h2><p>Review team signals, identify coaching opportunities, and follow through.</p></div><div class="actions"><button class="btn" data-action="new-observation">＋ New observation</button><button class="btn primary" data-action="new-coaching">＋ Create coaching</button></div></div>'+
+'<div class="kpis">'+kpi("Agent records",rows.length,"In the selected role scope","♙")+kpi("Average NPS",nps,"Sample customer feedback score","↗")+kpi("Average CSI",csi,"Customer-service indicator","◈")+kpi("Observation coverage",coverage+"%","People with at least one observation","◎")+'</div>'+
+'<div class="grid-main"><article class="card"><div class="card-head"><h3>Performance trend</h3><small>Illustrative six-period trend</small></div>'+trendChart()+'<div class="legend"><span>NPS score</span><span>Behavior score</span></div></article><article class="card"><div class="card-head"><h3>Coaching priorities</h3><small>'+priorities.length+' signals in this scope</small></div><div class="priority">'+(priorities.length?priorities.map(e=>'<div class="priority-item '+(e.nps<65?'high':'')+'"><i class="dot"></i><div><strong>'+esc(e.name)+' · '+esc(e.gap)+'</strong><small>'+e.nps+' NPS · '+e.behavior+' behavior score · '+esc(e.station)+'</small></div></div>').join(""):'<div class="empty">No immediate coaching priorities.</div>')+'</div></article></div>'+
+'<article class="card"><div class="card-head"><h3>Team performance</h3><small>Choose a person to open their profile</small></div><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Workgroup</th><th>NPS</th><th>CSI</th><th>Behavior</th><th>Status</th></tr></thead><tbody>'+table+'</tbody></table></div></article>';
+}
+function kpi(label,value,sub,icon){return '<article class="kpi"><div class="kpi-top"><span>'+label+'</span><i class="kpi-icon">'+icon+'</i></div><div class="val">'+value+'</div><div class="sub">'+sub+'</div></article>'}
+function trendChart(){return '<svg class="trend" viewBox="0 0 640 190" role="img" aria-label="Illustrative NPS and behavior trend"><defs><linearGradient id="fillBlue" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5d83d7" stop-opacity=".18"/><stop offset="1" stop-color="#5d83d7" stop-opacity="0"/></linearGradient></defs><g stroke="#edf0f5" stroke-width="1"><path d="M35 25H620M35 65H620M35 105H620M35 145H620"/></g><g><text x="2" y="28">100</text><text x="9" y="68">80</text><text x="9" y="108">60</text><text x="9" y="148">40</text></g><path d="M40 103 L150 88 L260 92 L370 69 L480 75 L600 53 L600 155 L40 155Z" fill="url(#fillBlue)"/><polyline points="40,103 150,88 260,92 370,69 480,75 600,53" fill="none" stroke="#527ed7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="40,120 150,112 260,101 370,97 480,84 600,79" fill="none" stroke="#27a383" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#527ed7"><circle cx="40" cy="103" r="4"/><circle cx="150" cy="88" r="4"/><circle cx="260" cy="92" r="4"/><circle cx="370" cy="69" r="4"/><circle cx="480" cy="75" r="4"/><circle cx="600" cy="53" r="4"/></g><g><text x="35" y="179">W1</text><text x="145" y="179">W2</text><text x="255" y="179">W3</text><text x="365" y="179">W4</text><text x="475" y="179">W5</text><text x="595" y="179">W6</text></g></svg>'}
+function peopleView(){
+const rows=scoped().filter(e=>(e.name+" "+e.station+" "+e.team).toLowerCase().includes(search.toLowerCase()));
+return '<div class="intro"><div><h2>People directory</h2><p>Search the synthetic roster and open an employee performance profile.</p></div><input id="peopleSearch" class="search" placeholder="Search name, station, workgroup…" value="'+esc(search)+'"></div><div class="list-cards">'+rows.map(e=>'<article class="person-card" data-person="'+e.id+'"><div class="person-head"><div class="avatar">'+initials(e.name)+'</div><div><strong>'+esc(e.name)+'</strong><small>'+esc(e.station)+' · '+esc(e.team)+'</small></div><span class="status '+statusClass(e.status)+'" style="margin-left:auto">'+e.status+'</span></div><div class="person-stats"><span>NPS<b>'+e.nps+'</b></span><span>CSI<b>'+e.csi+'</b></span><span>Behavior<b>'+e.behavior+'</b></span><span>Observations<b>'+e.observations+'</b></span></div></article>').join("")+'</div>'+(rows.length?"":'<div class="empty">No people match this search in the selected role scope.</div>');
+}
+function observationsView(){
+const rows=observations.filter(o=>scoped().some(e=>e.id===o.employee));
+return '<div class="intro"><div><h2>Structured observations</h2><p>Capture what happened during a customer interaction using a CARE-style observation checklist.</p></div><button class="btn primary" data-action="new-observation">＋ Record observation</button></div><div class="callout" style="margin-bottom:15px">Observation entries in this portfolio demo are temporary browser-session records. The production workflow requires approved durable storage before operational use.</div><article class="card"><div class="card-head"><h3>Recent observations</h3><small>'+rows.length+' records in scope</small></div>'+(rows.length?'<div class="table-wrap"><table><thead><tr><th>Employee</th><th>Date</th><th>Observation type</th><th>Checklist</th><th>Notes</th></tr></thead><tbody>'+rows.map(o=>'<tr><td><strong>'+esc(employees.find(e=>e.id===o.employee)?.name||"Unknown")+'</strong></td><td>'+esc(o.date)+'</td><td>'+esc(o.type)+'</td><td>'+o.checks+'/4</td><td>'+esc(o.notes)+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">No observations recorded in this scope yet.</div>')+'</article>';
+}
+function coachingView(){
+const rows=coachings.filter(c=>scoped().some(e=>e.id===c.employee));
+return '<div class="intro"><div><h2>Coaching plans</h2><p>Turn observed performance gaps into a structured STAR coaching conversation.</p></div><button class="btn primary" data-action="new-coaching">＋ Create coaching plan</button></div><div class="page-grid"><article class="card"><div class="card-head"><h3>Recent coaching</h3><small>'+rows.length+' plans in scope</small></div>'+(rows.length?rows.map(c=>'<div class="priority-item"><i class="dot"></i><div><strong>'+esc(employees.find(e=>e.id===c.employee)?.name||"Unknown")+' · '+esc(c.focus)+'</strong><small>'+esc(c.date)+' · '+esc(c.status)+'</small><p style="margin:7px 0 0;color:#657188;font-size:11px">'+esc(c.next)+'</p></div></div>').join(""):'<div class="empty">No coaching plans in this scope.</div>')+'</article><article class="card"><div class="card-head"><h3>Coaching workflow</h3><small>STAR structure</small></div><ol style="padding-left:18px;color:#56637a;font-size:12px;line-height:2"><li><b>Situation</b> — describe the interaction context.</li><li><b>Task</b> — clarify the expected behavior.</li><li><b>Action</b> — agree on the behavior to practice.</li><li><b>Result</b> — define the observable outcome.</li></ol><div class="callout">The suggestion engine in this demo uses deterministic rules against sample performance scores. It does not call a production AI model.</div></article></div>';
+}
+function goalsView(){
+return '<div class="intro"><div><h2>Goals & follow-ups</h2><p>Track team development goals and manager actions across the selected scope.</p></div></div><div class="page-grid"><article class="card"><div class="card-head"><h3>Coaching goals</h3><small>Seeded demo goals</small></div>'+goals.map(g=>'<div class="goal"><div class="goal-head"><strong>'+esc(g.title)+'</strong><span>'+g.progress+'%</span></div><div class="bar"><i style="width:'+g.progress+'%"></i></div><small>'+esc(g.owner)+' · '+esc(g.target)+'</small></div>').join("")+'</article><article class="card"><div class="card-head"><h3>Manager follow-ups</h3><small>'+tasks.filter(t=>!t.done).length+' open tasks</small></div>'+tasks.map(t=>'<label class="task '+(t.done?'done':'')+'"><input type="checkbox" data-task="'+t.id+'" '+(t.done?'checked':'')+'><span>'+esc(t.title)+'<br><small>'+esc(t.owner)+' · Due '+esc(t.due)+'</small></span></label>').join("")+'<div style="margin-top:13px"><button class="btn" data-action="add-task">＋ Add follow-up task</button></div></article></div>';
+}
+function openModal(html){$("modalRoot").innerHTML='<div class="modal-backdrop" data-action="backdrop-close"><div class="modal">'+html+'</div></div>'}
+function closeModal(){$("modalRoot").innerHTML=""}
+function openPerson(id){
+const e=employees.find(x=>x.id===Number(id));if(!e)return;
+const obs=observations.filter(o=>o.employee===e.id),coach=coachings.filter(c=>c.employee===e.id);
+openModal('<div class="modal-head"><div><div class="eyebrow">EMPLOYEE PROFILE · SYNTHETIC DATA</div><h2>'+esc(e.name)+'</h2><p>'+esc(e.station)+' · '+esc(e.team)+' · '+esc(e.region)+' Region</p></div><button class="close" data-action="close-modal">×</button></div><div class="kpis" style="grid-template-columns:repeat(3,1fr)">'+kpi("NPS",e.nps,"Customer feedback","↗")+kpi("CSI",e.csi,"Service indicator","◈")+kpi("Behavior",e.behavior,"Observation score","◎")+'</div><div class="page-grid"><div><h3 style="font-size:13px">Development focus</h3><p style="font-size:12px;color:#68758b">'+esc(e.gap)+'</p><p style="font-size:11px;color:#68758b">Trend: '+esc(e.trend)+' · Status: '+esc(e.status)+'</p></div><div><h3 style="font-size:13px">Recent activity</h3><p style="font-size:11px;color:#68758b">'+obs.length+' observations · '+coach.length+' coaching plans</p></div></div><div class="modal-actions"><button class="btn" data-action="close-modal">Close</button><button class="btn primary" data-action="coach-person" data-id="'+e.id+'">Create coaching plan</button></div>');
+}
+function openObservation(){
+openModal('<div class="modal-head"><div><div class="eyebrow">CARE-STYLE WORKFLOW</div><h2>Record an observation</h2><p>Use fictional employee records and sample checklist items.</p></div><button class="close" data-action="close-modal">×</button></div><form id="observationForm"><div class="form-grid"><div class="field"><label>Employee</label><select name="employee" required>'+personOptions()+'</select></div><div class="field"><label>Observation type</label><select name="type"><option>Service interaction</option><option>Cost transparency</option><option>Product knowledge</option><option>Upgrade conversation</option></select></div><div class="field full"><label>Sample checklist</label><div class="checklist"><label class="check"><input type="checkbox" name="checks" value="1" checked> Welcomed the customer and confirmed their need</label><label class="check"><input type="checkbox" name="checks" value="1" checked> Explained options clearly and accurately</label><label class="check"><input type="checkbox" name="checks" value="1"> Confirmed total cost and customer understanding</label><label class="check"><input type="checkbox" name="checks" value="1"> Closed the interaction and invited questions</label></div></div><div class="field full"><label>Manager notes</label><textarea name="notes" placeholder="Record an observable behavior and context…" required></textarea></div></div><div class="modal-actions"><button type="button" class="btn" data-action="close-modal">Cancel</button><button class="btn primary" type="submit">Save observation</button></div></form>');
+}
+function openCoaching(prefill){
+openModal('<div class="modal-head"><div><div class="eyebrow">STAR COACHING WORKFLOW</div><h2>Create a coaching plan</h2><p>Capture context, expected behavior, action, and measurable result.</p></div><button class="close" data-action="close-modal">×</button></div><form id="coachingForm"><div class="form-grid"><div class="field full"><label>Employee</label><select name="employee" required>'+personOptions()+'</select></div><div class="field"><label>Situation</label><textarea name="situation" placeholder="What happened?"></textarea></div><div class="field"><label>Task</label><textarea name="task" placeholder="What was expected?"></textarea></div><div class="field"><label>Action</label><textarea name="action" placeholder="What will the employee practice?"></textarea></div><div class="field"><label>Result</label><textarea name="result" placeholder="What outcome will be observed?"></textarea></div><div class="field full"><label>Coaching suggestion</label><div class="callout" id="suggestionBox">Select an employee and choose “Generate suggestion” to see a deterministic sample coaching prompt.</div></div></div><div class="modal-actions"><button type="button" class="btn soft" data-action="suggest-coaching">Generate suggestion</button><button type="button" class="btn" data-action="close-modal">Cancel</button><button class="btn primary" type="submit">Save coaching plan</button></div></form>');
+if(prefill){const s=$("coachingForm").elements.employee;s.value=String(prefill)}
+}
+function handleAction(action,el){
+if(action==="close-modal"){closeModal();return}
+if(action==="backdrop-close"){if(el.classList.contains("modal-backdrop"))closeModal();return}
+if(action==="new-observation"){openObservation();return}
+if(action==="new-coaching"){openCoaching();return}
+if(action==="coach-person"){const id=Number(el.dataset.id);closeModal();openCoaching(id);return}
+if(action==="suggest-coaching"){
+const form=$("coachingForm");const e=employees.find(x=>x.id===Number(form.elements.employee.value));if(!e)return;
+const suggestion=e.nps<65?"Practice a clear, customer-led close and confirm the customer understands the total cost.":e.behavior<78?"Observe one interaction and reinforce the specific behavior: "+e.gap+".":"Reinforce the employee's strongest behaviors and identify one stretch opportunity.";
+$("suggestionBox").textContent=suggestion;return;
+}
+if(action==="add-task"){
+const title=prompt("Enter a follow-up task (demo only):");if(title&&title.trim()){tasks.push({id:Date.now(),title:title.trim(),owner:role,due:"To schedule",done:false});render()}return;
+}
+}
+document.addEventListener("click",ev=>{
+const nav=ev.target.closest("[data-page]");if(nav){setPage(nav.dataset.page);return}
+const person=ev.target.closest("[data-person]");if(person){openPerson(person.dataset.person);return}
+const action=ev.target.closest("[data-action]");if(action){handleAction(action.dataset.action,action);return}
+});
+document.addEventListener("submit",ev=>{
+if(ev.target.id==="observationForm"){ev.preventDefault();const f=ev.target;const e=employees.find(x=>x.id===Number(f.elements.employee.value));const checks=f.querySelectorAll('input[name="checks"]:checked').length;observations.unshift({employee:e.id,date:new Date().toISOString().slice(0,10),type:f.elements.type.value,checks,notes:f.elements.notes.value});e.observations+=1;closeModal();page="observations";render()}
+if(ev.target.id==="coachingForm"){ev.preventDefault();const f=ev.target;const e=employees.find(x=>x.id===Number(f.elements.employee.value));const next=$("suggestionBox").textContent;coachings.unshift({employee:e.id,date:new Date().toISOString().slice(0,10),focus:e.gap,next:next.startsWith("Select an employee")?"Review "+e.gap+" during the next three customer interactions.":next,status:"Follow-up due"});closeModal();page="coaching";render()}
+});
+document.addEventListener("change",ev=>{
+if(ev.target.id==="roleSelect"){role=ev.target.value;search="";render()}
+if(ev.target.id==="peopleSearch"){search=ev.target.value;render()}
+if(ev.target.dataset.task){const task=tasks.find(t=>t.id===Number(ev.target.dataset.task));if(task){task.done=ev.target.checked;render()}}
+});
+document.addEventListener("input",ev=>{if(ev.target.id==="peopleSearch"){search=ev.target.value;const view=$("view");const cursor=ev.target.selectionStart;view.innerHTML=peopleView();const input=$("peopleSearch");input.focus();input.setSelectionRange(cursor,cursor)}});
+render();
+</script>
+</body>
+</html>
