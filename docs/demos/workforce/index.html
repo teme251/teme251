@@ -114,7 +114,7 @@ if(name==="export"){exportCsv();return}
 }
 document.addEventListener("click",ev=>{
 const tabBtn=ev.target.closest("[data-tab]");if(tabBtn){tab=tabBtn.dataset.tab;render();return}
-const actionBtn=ev.target.closest("[data-action]");if(actionBtn){action(actionBtn.dataset.action,actionBtn.dataset.id);return}
+const actionBtn=ev.target.closest("[data-action]");if(actionBtn){if(actionBtn.classList.contains("modal-backdrop")){if(ev.target===actionBtn)$("modalRoot").innerHTML="";return}action(actionBtn.dataset.action,actionBtn.dataset.id);return}
 if(ev.target.classList.contains("modal-backdrop"))$("modalRoot").innerHTML="";
 });
 document.addEventListener("change",ev=>{
