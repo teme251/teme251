@@ -148,7 +148,7 @@ if(action==="add-task"){openTaskModal();return;}
 document.addEventListener("click",ev=>{
 const nav=ev.target.closest("[data-page]");if(nav){setPage(nav.dataset.page);return}
 const person=ev.target.closest("[data-person]");if(person){openPerson(person.dataset.person);return}
-const action=ev.target.closest("[data-action]");if(action){handleAction(action.dataset.action,action);return}
+const action=ev.target.closest("[data-action]");if(action){if(action.dataset.action==="backdrop-close"){if(ev.target===action)closeModal();return}handleAction(action.dataset.action,action);return}
 });
 document.addEventListener("submit",ev=>{
 if(ev.target.id==="observationForm"){ev.preventDefault();const f=ev.target;const e=employees.find(x=>x.id===Number(f.elements.employee.value));const checks=f.querySelectorAll('input[name="checks"]:checked').length;observations.unshift({employee:e.id,date:new Date().toISOString().slice(0,10),type:f.elements.type.value,checks,notes:f.elements.notes.value});e.observations+=1;closeModal();page="observations";render()}
