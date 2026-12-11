@@ -1,0 +1,3 @@
+pytest>=8.0
+# Foundry provides pyspark/transforms in its repos; pandas optional for local exploration.
+# anthropic>=0.40  # only if using the API fallback for the coaching engine
