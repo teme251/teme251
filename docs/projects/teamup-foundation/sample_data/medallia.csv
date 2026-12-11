@@ -1,0 +1,4 @@
+report,agent_id,mnemonic,performance_period,nps,helpfulness
+us_p05,012345,SMP-AIR,2026-P05,72,84
+us_p05,067890,SMP-CITY-A,2026-P05,54,68
+canada_p05,24680,SMP-CITY-B,2026-P05,61,76
