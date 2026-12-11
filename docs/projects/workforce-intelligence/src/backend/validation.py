@@ -17,13 +17,21 @@ import pandas as pd
 from . import config
 
 
+# --------------------------------------------------------------------------
+# Error measures
+# --------------------------------------------------------------------------
 def mae(a, f):   return float(np.mean(np.abs(np.asarray(a, float) - np.asarray(f, float))))
 def rmse(a, f):  return float(np.sqrt(np.mean((np.asarray(a, float) - np.asarray(f, float)) ** 2)))
 def bias(a, f):  return float(np.mean(np.asarray(f, float) - np.asarray(a, float)))
 
 
 def wape(actual, forecast) -> float:
-    """Weighted absolute percentage error: sum|a-f| / sum|a|."""
+    """Weighted absolute percentage error: sum|a-f| / sum|a|.
+
+    This is the primary measure. MAPE is unusable here: a site-month with zero
+    terminations is common and MAPE divides by it. WAPE degrades gracefully, stays
+    interpretable as a percentage, and can be aggregated across sites.
+    """
     a = np.asarray(actual, float); f = np.asarray(forecast, float)
     denom = np.sum(np.abs(a))
     return float(np.sum(np.abs(a - f)) / denom) if denom > 0 else np.nan
@@ -45,9 +53,20 @@ def score(actual, forecast) -> dict:
             "bias": bias(a, f), "mape_when_nonzero": mape_when_nonzero(a, f)}
 
 
+# --------------------------------------------------------------------------
+# Rolling-origin backtest
+# --------------------------------------------------------------------------
 def rolling_origin_backtest(series: pd.Series, fit_predict, horizons=None,
                             min_train=None, step=None) -> pd.DataFrame:
-    """Walk forward through history; each forecast uses only the prior observations."""
+    """Walk forward through history. At each origin, use ONLY the past.
+
+    series      : indexed by period (sorted), the actuals
+    fit_predict : f(train_series, h) -> forecast for h periods ahead
+
+    Returns one row per (origin, horizon) with actual, forecast and error. This is the
+    only honest way to answer "how wrong is this model", and it is what every confidence
+    score on every page is built from.
+    """
     horizons = horizons or config.BACKTEST_HORIZONS_MONTHS
     min_train = min_train or config.BACKTEST_MIN_TRAIN_MONTHS
     step = step or config.BACKTEST_ORIGIN_STEP_MONTHS
@@ -65,6 +84,9 @@ def rolling_origin_backtest(series: pd.Series, fit_predict, horizons=None,
                              "forecast": np.nan, "error": np.nan, "failed": str(e)})
                 continue
             a = float(s.iloc[i + h - 1])
+            # origin = last period the model was allowed to see.
+            # target = the period actually being predicted. These are NOT the same period
+            # and mixing them up shifts every actual-vs-forecast row by h months.
             rows.append({"origin": s.index[i - 1], "target_period": s.index[i + h - 1],
                          "horizon": h, "actual": a, "forecast": float(f),
                          "error": float(f) - a, "failed": None})
@@ -80,14 +102,27 @@ def summarize_backtest(bt: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+# --------------------------------------------------------------------------
+# Prediction intervals — from measured residuals, not a normality assumption
+# --------------------------------------------------------------------------
 def prediction_intervals(bt: pd.DataFrame, point: float, horizon: int,
                          levels=None) -> dict:
-    """Empirical intervals from measured backtest residuals at the requested horizon."""
+    """Empirical interval: take the backtest residuals AT THIS HORIZON and use their
+    quantiles around the point forecast.
+
+    Why not mean +/- 1.96*sd: turnover and fallout residuals are skewed and horizon-
+    dependent. The residuals already contain that shape, so use them directly. A range
+    from real history is something HR can defend; a normal assumption is not.
+    """
     levels = levels or config.PREDICTION_INTERVALS
+    # An empty backtest has no columns at all — a short series produces one. Guard before
+    # touching bt["horizon"] or a thin station takes the whole run down.
     if bt is None or bt.empty or "horizon" not in bt.columns:
         return {"point": point, "horizon": horizon, "n_residuals": 0, "intervals": {},
                 "note": "no backtest residuals at this level — no defensible range can be given"}
-    tested = sorted(bt["horizon"].dropna().unique())
+    # The backtest only runs at config.BACKTEST_HORIZONS_MONTHS. Asking for a horizon it
+    # did not test must NOT return an empty range — use the nearest tested horizon and say so.
+    tested = sorted(bt["horizon"].dropna().unique()) if not bt.empty else []
     used = horizon
     if tested and horizon not in tested:
         used = min(tested, key=lambda t: abs(t - horizon))
@@ -109,7 +144,7 @@ def prediction_intervals(bt: pd.DataFrame, point: float, horizon: int,
 
 
 def interval_coverage(bt: pd.DataFrame, level: float = 0.80) -> float:
-    """Measure how often an empirical interval contains the actual value."""
+    """Did the stated range actually contain the actual that often? Checks the checker."""
     res = bt.dropna(subset=["actual", "forecast"])
     if res.empty:
         return np.nan
@@ -122,9 +157,19 @@ def interval_coverage(bt: pd.DataFrame, level: float = 0.80) -> float:
     return float(np.mean(hits))
 
 
+# --------------------------------------------------------------------------
+# Confidence — derived, never assigned
+# --------------------------------------------------------------------------
 def confidence(bt_summary: pd.DataFrame, n_events: int, horizon: int,
                completeness: float, extra_penalties: dict | None = None) -> dict:
-    """Derive a confidence label from measured backtest error and data completeness."""
+    """Return {label, accuracy_pct, drivers, explanation}.
+
+    'High/Medium/Low' alone is not enough to act on, so an accuracy number rides with it:
+        accuracy_pct = (1 - WAPE at this horizon) * 100
+    i.e. "this model has been right to within X% at this horizon, historically".
+
+    Any missing ingredient => Unknown + the reason. Never a default, never a guess.
+    """
     reasons, drivers = [], {}
     if bt_summary is None or bt_summary.empty:
         return {"label": config.CONFIDENCE_UNKNOWN_LABEL, "accuracy_pct": None, "drivers": {},
@@ -180,7 +225,7 @@ def confidence(bt_summary: pd.DataFrame, n_events: int, horizon: int,
 
 
 def choose_level(counts_by_grain: dict[str, int]) -> tuple[str, str]:
-    """Walk the fallback ladder and return the finest grain with enough history."""
+    """Walk config.FALLBACK_LADDER and return the finest grain with enough history."""
     for grain in config.FALLBACK_LADDER:
         key = "+".join(grain)
         if counts_by_grain.get(key, 0) >= config.MIN_EVENTS_FOR_LEVEL:
