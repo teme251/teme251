@@ -27,7 +27,35 @@
 </header>
 <main class="wrap">
   <section class="hero"><div><div class="eyebrow">US FIELD RECRUITMENT FORECASTING</div><h1 id="screenTitle">A hiring recommendation you can inspect.</h1><p id="screenSub">A transparent planning workflow: understand demand, estimate reliable supply, account for role-specific fallout, and review the hiring math before action.</p></div><span class="demo-label"><i></i> Illustrative weekly snapshot</span></section>
-  <section id="screen"></section>
+  <section id="screen">
+<div class="kpis">
+<article class="kpi"><label>Sample locations</label><strong>4</strong><small>Fictional planning records</small></article>
+<article class="kpi"><label>Gross requisitions</label><strong>37</strong><small>Calculated from sample assumptions</small></article>
+<article class="kpi"><label>Pending reviews</label><strong>4</strong><small>Regional Manager queue</small></article>
+<article class="kpi"><label>Average sample fallout</label><strong>49%</strong><small>Role-weighted sample rate</small></article>
+</div>
+<div class="grid2">
+<article class="card"><div class="card-head"><h2>Demand vs reliable supply</h2><small>Weekly FTE · illustrative</small></div><div class="bars">
+<div class="bar-row"><label>Metro North</label><div class="track"><i style="width:82%"></i></div><b>18 FTE</b></div>
+<div class="bar-row"><label>Harbor City</label><div class="track"><i style="width:64%"></i></div><b>14 FTE</b></div>
+<div class="bar-row"><label>Pine Valley</label><div class="track"><i style="width:50%"></i></div><b>11 FTE</b></div>
+<div class="bar-row"><label>Canyon Point</label><div class="track"><i style="width:73%"></i></div><b>16 FTE</b></div>
+</div><div class="note" style="margin-top:15px">The forecast begins with scheduled-work demand and a reliable supply estimate. The safety buffer remains visible so managers can inspect the net hiring need.</div></article>
+<article class="card"><div class="card-head"><h2>From source files to review</h2><small>Documented workflow</small></div><div class="process">
+<div class="process-step"><i>1</i><div><strong>Weekly source files</strong><small>SWP demand · headcount/leavers · recruiting funnel</small></div></div><div class="process-arrow">↓</div>
+<div class="process-step"><i>2</i><div><strong>Feed_Rules evidence gates</strong><small>Validate structure, freshness, totals, and keys</small></div></div><div class="process-arrow">↓</div>
+<div class="process-step"><i>3</i><div><strong>Glass Box forecast engine</strong><small>Demand · stable supply · safety buffer · role fallout</small></div></div><div class="process-arrow">↓</div>
+<div class="process-step"><i>4</i><div><strong>Manager review & outputs</strong><small>Ranked queue · approve/override · CSV/Excel</small></div></div>
+</div></article>
+</div>
+<article class="card"><div class="card-head"><h2>Hiring recommendation preview</h2><small>All values are fictional</small></div><div class="table-wrap"><table><thead><tr><th>Location</th><th>Workgroup</th><th>Demand</th><th>Reliable supply</th><th>Buffer</th><th>Net hires</th><th>Fallout</th><th>Gross requisitions</th></tr></thead><tbody>
+<tr><td><strong>Metro North</strong></td><td>Vehicle Service</td><td>18</td><td>15</td><td>2</td><td>5</td><td>46%</td><td><strong>10</strong></td></tr>
+<tr><td><strong>Harbor City</strong></td><td>Counter Sales</td><td>14</td><td>12</td><td>1</td><td>3</td><td>41%</td><td><strong>6</strong></td></tr>
+<tr><td><strong>Pine Valley</strong></td><td>Bus Driver</td><td>11</td><td>8</td><td>2</td><td>5</td><td>56%</td><td><strong>12</strong></td></tr>
+<tr><td><strong>Canyon Point</strong></td><td>Vehicle Service</td><td>16</td><td>14</td><td>2</td><td>4</td><td>52%</td><td><strong>9</strong></td></tr>
+</tbody></table></div></article>
+<article class="card" style="margin-top:15px"><div class="card-head"><h2>Project delivery evidence</h2><small>From the project handover</small></div><div class="evidence"><div><strong>284 / 284 automated tests</strong><small>Recorded as passing in the September 2026 handover audit.</small></div><div><strong>Production Flask application</strong><small>Turnover, Fallout, Hiring Guide, and RM review views were deployed with an SSO access path.</small></div></div><p class="muted" style="font-size:10px;margin:12px 0 0">This public portfolio simulation is separate from the employer application and uses fictional records. It does not expose internal forecasts or connect to production data.</p></article>
+</section>
 </main>
 <footer class="footer"><span>Portfolio demo built with synthetic values. The original project used weekly source files and an evidence-gated refresh.</span><span>Demo actions are temporary and reset on refresh.</span></footer>
 <div id="modalRoot"></div>
