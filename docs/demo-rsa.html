@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSA Performance Metrics System</title>
+<meta name="description" content="Personal prototype demonstrating AI-enabled frontline operations performance coaching. No confidential company data is used.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7;--surface:#ffffff;--surface-2:#f1f3f6;--surface-3:#e9ecf1;
+  --line:#e4e7ec;--line-bright:#d3d8e0;--ink:#1b1f29;--ink-soft:#545b6b;--muted:#878d9c;
+  --accent:#3f6fd1;--accent-soft:#5b8def;--accent-deep:#2f56a8;--glow:rgba(63,111,209,.16);
+  --good:#1f9d68;--watch:#bd8420;--high:#cf5142;
+  --radius:12px;--shadow:0 1px 2px rgba(20,24,33,.05),0 10px 26px -18px rgba(20,24,33,.22);--inset:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;color:var(--ink);
+  background-color:var(--bg);line-height:1.58;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(820px 480px at 86% -12%,rgba(63,111,209,.07),transparent 60%),
+    radial-gradient(680px 540px at -6% 4%,rgba(63,111,209,.04),transparent 55%);
+  background-attachment:fixed;
+}
+h1,h2,h3,h4{font-family:"Sora",sans-serif;font-weight:600;letter-spacing:-.012em;margin:0}
+a{color:var(--accent);cursor:pointer}
+::selection{background:rgba(63,111,209,.18);color:var(--accent-deep)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#c7ccd6;border-radius:8px;border:2px solid var(--bg)}
+.hidden{display:none!important}
+
+.disclaimer{background:#eef1f5;border-bottom:1px solid var(--line);color:var(--muted);
+  font-size:12px;text-align:center;padding:8px 16px}
+.disclaimer::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--accent);margin-right:8px;vertical-align:middle}
+header{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20}
+.header-in{max-width:1280px;margin:0 auto;padding:15px 26px;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px;cursor:pointer}
+.logo{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(160deg,#2b3242,#1b2030);border:1px solid #1b2030;border-radius:11px}
+.logo svg rect{fill:var(--accent-soft)}
+.brand h1{font-size:18px}
+.brand .sub{font-size:10px;color:var(--accent);font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;margin-top:3px;font-family:"Sora",sans-serif}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.container{max-width:1280px;margin:0 auto;padding:26px 26px 64px;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+button{border:1px solid transparent;border-radius:9px;padding:9px 15px;font:inherit;
+  font-size:13px;font-weight:600;cursor:pointer;transition:.15s;font-family:"Sora",sans-serif}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 12px -6px var(--glow)}
+.btn-primary:hover{background:var(--accent-deep)}
+.btn-ghost{background:#fff;border:1px solid var(--line-bright);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-ghost.active{border-color:var(--accent);color:var(--accent);background:rgba(63,111,209,.07)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-ai{background:rgba(63,111,209,.08);border:1px solid rgba(63,111,209,.4);color:var(--accent);
+  padding:7px 13px;border-radius:8px;font-size:12px;white-space:nowrap}
+.btn-ai:hover{background:rgba(63,111,209,.16)}
+.ai-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:6px}
+.ai-dot.on{background:var(--good);box-shadow:0 0 6px rgba(31,157,104,.6)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:21px 23px;margin-bottom:17px;box-shadow:var(--shadow)}
+.card h3{font-size:15.5px;margin-bottom:4px}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.toolbar .spacer{flex:1}
+.note{color:var(--muted);font-size:12.5px}
+.page-title{font-size:23px;margin-bottom:3px}
+.page-sub{color:var(--muted);font-size:13px;margin-bottom:19px}
+
+input,select,textarea{background:#fff;border:1px solid var(--line-bright);border-radius:9px;
+  padding:9px 12px;font:inherit;font-size:14px;color:var(--ink);transition:.15s}
+input::placeholder,textarea::placeholder{color:#aab0bd}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(63,111,209,.14)}
+textarea{resize:vertical;width:100%}
+label{font-size:13px;color:var(--ink-soft)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:17px}
+.kpi{position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px 20px 18px 22px;box-shadow:var(--shadow);transition:.15s}
+.kpi::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;
+  background:var(--accent)}
+.kpi:hover{transform:translateY(-2px);border-color:var(--line-bright);box-shadow:0 1px 2px rgba(20,24,33,.05),0 14px 30px -18px rgba(20,24,33,.3)}
+.kpi .lab{font-family:"Sora",sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--muted)}
+.kpi .val{font-family:"Sora",sans-serif;font-size:31px;font-weight:700;color:var(--ink);
+  line-height:1.1;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+
+.table-wrap{overflow-x:auto;border-radius:9px}
+table{width:100%;border-collapse:collapse}
+th{font-family:"Sora",sans-serif;font-size:10px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 9px;
+  border-bottom:1px solid var(--line-bright)}
+td{padding:11px 9px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-soft)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.clickable{cursor:pointer;transition:background .12s}
+tbody tr.clickable:hover{background:var(--surface-2)}
+td .name{color:var(--accent);font-weight:600}
+
+.score{display:inline-block;min-width:35px;text-align:center;padding:3px 8px;border-radius:6px;
+  font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums;font-family:"Sora",sans-serif;color:#fff}
+.c0{background:#d8503e}.c1{background:#db5f3f}.c2{background:#db7340}.c3{background:#cf8a3c}
+.c4{background:#c2992f;color:#3a2e08}.c5{background:#b3a52f;color:#33300a}.c6{background:#9aa83e;color:#262f10}
+.c7{background:#79a64d;color:#1d2c12}.c8{background:#56a25b;color:#fff}.c9{background:#3a9f70;color:#fff}
+.c10{background:#2e9a7f;color:#fff}
+
+.badge{display:inline-block;font-family:"Sora",sans-serif;font-size:10.5px;font-weight:600;
+  letter-spacing:.03em;padding:3px 10px;border-radius:999px;border:1px solid}
+.b-exc,.b-low{color:var(--good);background:rgba(31,157,104,.10);border-color:rgba(31,157,104,.32)}
+.b-ok,.b-medium{color:var(--watch);background:rgba(189,132,32,.11);border-color:rgba(189,132,32,.32)}
+.b-needs,.b-high{color:var(--high);background:rgba(207,81,66,.10);border-color:rgba(207,81,66,.32)}
+.badge.lg{font-size:13px;padding:7px 18px}
+
+.coach{position:relative;background:var(--surface);border:1px solid var(--line-bright);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:17px;overflow:hidden}
+.coach::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--accent)}
+.coach-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  padding-bottom:16px;border-bottom:1px solid var(--line)}
+.coach-head h3{font-size:18px}
+.coach-head .m{font-size:12.5px;color:var(--muted);margin-top:4px}
+.coach-head-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.ai-tag{font-family:"Sora",sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);background:rgba(63,111,209,.08);
+  border:1px solid rgba(63,111,209,.32);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.ai-tag.live{color:var(--good);background:rgba(31,157,104,.09);border-color:rgba(31,157,104,.32)}
+.coach-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:18px 0}
+.coach-grid h4{font-family:"Sora",sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{font-size:13px;color:var(--ink-soft);padding-left:23px;position:relative}
+.list li::before{position:absolute;left:0;top:0;font-weight:700;font-size:12.5px}
+.list.good li::before{content:"\2713";color:var(--good)}
+.list.watch li::before{content:"\2192";color:var(--watch)}
+.coach-row{display:grid;grid-template-columns:auto 1fr;gap:23px;align-items:center;
+  padding:18px 20px;background:var(--surface-2);border:1px solid var(--line);border-radius:11px}
+.coach-risk{text-align:center}
+.rk-lab{display:block;font-family:"Sora",sans-serif;font-size:9.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.coach-act p{font-size:13px;margin:0;color:var(--ink-soft)}
+.coach-note{margin:16px 0 0;padding:15px 18px;border-left:2px solid var(--accent);
+  background:rgba(63,111,209,.05);border-radius:0 9px 9px 0;font-family:"Sora",sans-serif;
+  font-size:14px;font-style:italic;color:var(--ink);line-height:1.6}
+.coach-note .q{font-size:20px;color:var(--accent);margin-right:3px}
+.coach-foot{margin-top:14px;font-size:11px;color:var(--muted);line-height:1.6}
+.coach-loading{padding:40px 0;text-align:center;color:var(--muted);font-size:12.5px}
+.spinner{width:26px;height:26px;border:3px solid var(--line-bright);border-top-color:var(--accent);
+  border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.catbar{display:grid;grid-template-columns:170px 1fr 78px;gap:12px;align-items:center;
+  padding:7px 0;font-size:13px}
+.catbar .cn{color:var(--ink-soft)}
+.track{height:9px;background:#eceff3;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:6px}
+.catbar .cv{text-align:right;font-family:"Sora",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+.catbar .cv .sm{color:var(--muted);font-size:11px;font-weight:500}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rate-cat{margin-bottom:5px}
+.rate-cat .cl{font-family:"Sora",sans-serif;font-size:12.5px;font-weight:600;color:var(--ink);
+  margin-bottom:7px;display:flex;justify-content:space-between}
+.rate-cat .cl .w{color:var(--muted);font-weight:500}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips input{display:none}
+.chips label{border:1px solid var(--line-bright);background:#fff;color:var(--ink-soft);
+  border-radius:8px;padding:7px 0;width:38px;text-align:center;cursor:pointer;font-family:"Sora",sans-serif;
+  font-weight:600;font-variant-numeric:tabular-nums;transition:.13s}
+.chips label:hover{border-color:var(--accent);color:var(--ink)}
+.chips input:checked+label{color:#fff;border-color:transparent}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-soft);
+  padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fafbfc;cursor:pointer;
+  margin-bottom:8px}
+.chk:hover{border-color:var(--line-bright)}
+.chk input{margin-top:2px;accent-color:var(--accent)}
+.proj{display:flex;align-items:center;gap:18px;padding:17px 21px;background:var(--surface-2);
+  border:1px solid var(--line-bright);border-radius:11px;margin:5px 0 15px}
+.proj .pv{font-family:"Sora",sans-serif;font-size:38px;font-weight:700;color:var(--accent);
+  line-height:1;font-variant-numeric:tabular-nums}
+.proj .pl{font-size:11px;color:var(--muted);font-family:"Sora",sans-serif;letter-spacing:.06em;
+  text-transform:uppercase}
+
+.spark svg{width:100%;height:auto;display:block}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(24,28,38,.5);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:20px;z-index:60}
+.modal{background:var(--surface);border:1px solid var(--line-bright);border-radius:14px;
+  max-width:480px;width:100%;padding:26px;box-shadow:0 30px 70px -20px rgba(20,24,33,.4)}
+.modal h3{font-size:18px;margin-bottom:6px}
+.modal .field{margin:15px 0}
+.modal .field label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;
+  font-family:"Sora",sans-serif}
+.modal input{width:100%}
+.modal .sec-note{font-size:11.5px;color:var(--ink-soft);line-height:1.6;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-top:6px}
+.modal .actions{display:flex;gap:9px;margin-top:18px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:#1b2030;border:1px solid #1b2030;color:#fff;font-family:"Sora",sans-serif;
+  font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:10px;
+  box-shadow:0 14px 32px -14px rgba(20,24,33,.5);
+  opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 26px;text-align:center}
+footer p{font-size:12px;color:var(--ink-soft);margin:3px 0}
+footer .fine{font-size:11px;color:var(--muted)}
+.foot-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+
+@media(max-width:900px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .grid2,.coach-grid{grid-template-columns:1fr;gap:16px}
+  .coach-row{grid-template-columns:1fr;gap:14px;text-align:left}
+  .coach-risk{text-align:left}
+  .catbar{grid-template-columns:120px 1fr 70px}
+}
+@media(max-width:560px){.header-in,.container{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+
+<div class="disclaimer">Personal prototype using fictional sample data. Please do not enter actual employee or customer information.</div>
+
+<header>
+  <div class="header-in">
+    <div class="brand" onclick="go('dashboard')">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+          <rect x="5" y="16" width="5" height="11" rx="1.5"></rect>
+          <rect x="13.5" y="10" width="5" height="17" rx="1.5"></rect>
+          <rect x="22" y="5" width="5" height="22" rx="1.5"></rect>
+        </svg>
+      </span>
+      <div>
+        <h1>RSA Performance Metrics System</h1>
+        <div class="sub">AI-Powered Operations Dashboard</div>
+      </div>
+    </div>
+    <nav>
+      
+      <button class="btn-ghost" id="navDash" onclick="go('dashboard')">Dashboard</button>
+      <button class="btn-primary" onclick="go('rate')">+ New Rating</button>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ============ DASHBOARD ============ -->
+  <section id="view-dashboard">
+    <h2 class="page-title">Team Performance</h2>
+    <p class="page-sub">Weighted performance scoring with an explainable AI coaching layer.</p>
+
+    <div class="toolbar">
+      <button class="btn-ghost btn-sm range-btn" data-range="7">Last 7 days</button>
+      <button class="btn-ghost btn-sm range-btn active" data-range="30">Last 30 days</button>
+      <button class="btn-ghost btn-sm range-btn" data-range="all">All time</button>
+      <div class="spacer"></div>
+      <input id="search" type="search" placeholder="Search associate…" style="min-width:200px">
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+    <div id="teamCoach"></div>
+
+    <div class="card">
+      <h3>Team Category Breakdown</h3>
+      <p class="note" style="margin:0 0 12px">Team-wide average per category (1–10). Weight = contribution to the overall score.</p>
+      <div id="teamCats"></div>
+    </div>
+
+    <div class="card">
+      <h3>Associates</h3>
+      <p class="note" style="margin:0 0 12px">Click any associate for a full breakdown and individual AI coaching.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Associate</th><th>Overall</th><th>Status</th><th>AI Risk</th>
+            <th>CI</th><th>UC</th><th>PK</th><th>TE</th><th>EF</th><th>TC</th>
+            <th>Checklist</th><th>Ratings</th><th>Last Rated</th>
+          </tr></thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+      <p id="rosterEmpty" class="note" style="margin:10px 0 0">No ratings in this range.</p>
+    </div>
+  </section>
+
+  <!-- ============ DETAIL ============ -->
+  <section id="view-detail" class="hidden">
+    <button class="btn-ghost btn-sm" onclick="go('dashboard')" style="margin-bottom:15px">&larr; Back to Dashboard</button>
+    <h2 class="page-title" id="dName">Associate</h2>
+    <p class="page-sub" id="dMeta">—</p>
+    <div id="dCoach"></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Category Averages</h3>
+        <p class="note" style="margin:0 0 8px">Scored 1–10. Weight = contribution to the overall score.</p>
+        <div id="dCats"></div>
+      </div>
+      <div class="card">
+        <h3>Checklist Completion</h3>
+        <p class="note" style="margin:0 0 8px">Policy &amp; Customer-First checklist, % completed across all ratings.</p>
+        <div id="dChecks"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Overall Score Trend</h3>
+      <p class="note" style="margin:0 0 12px">Weighted overall (0–100) over time.</p>
+      <div class="spark" id="dSpark"></div>
+    </div>
+    <div class="card">
+      <h3>Rating History</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Date</th><th>Overall</th>
+            <th>CI</th><th>UC</th><th>PK</th><th>TE</th><th>EF</th><th>TC</th>
+            <th>Checklist</th><th>Customers</th><th>Notes</th>
+          </tr></thead>
+          <tbody id="dHistory"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RATE ============ -->
+  <section id="view-rate" class="hidden">
+    <button class="btn-ghost btn-sm" onclick="go('dashboard')" style="margin-bottom:15px">&larr; Back to Dashboard</button>
+    <h2 class="page-title">New Rating</h2>
+    <p class="page-sub">Record a performance rating. The overall score updates automatically.</p>
+    <div class="card">
+      <h3>Associate</h3>
+      <input id="rName" list="nameList" placeholder="Type a name, or pick an existing associate" style="width:100%;max-width:420px;margin-top:8px">
+      <datalist id="nameList"></datalist>
+    </div>
+    <div class="card">
+      <h3>Category Ratings (1–10)</h3>
+      <div class="grid2" id="rCats" style="margin-top:12px"></div>
+    </div>
+    <div class="proj">
+      <div><div class="pv" id="rProj">70</div></div>
+      <div><div class="pl">Projected Overall</div>
+        <div class="note" id="rProjStatus" style="margin-top:2px">—</div></div>
+    </div>
+    <div class="card">
+      <h3>Policy &amp; Customer-First Checklist</h3>
+      <p class="note" style="margin:0 0 12px">Check only the items completed properly.</p>
+      <div id="rChecks"></div>
+    </div>
+    <div class="card">
+      <h3>Customers &amp; Notes</h3>
+      <div style="margin-top:10px">
+        <label>Customers counted
+          <input id="rCust" type="number" min="1" value="1" style="width:90px;margin-left:6px">
+        </label>
+      </div>
+      <textarea id="rNotes" rows="3" placeholder="Coaching points, observations…" style="margin-top:12px"></textarea>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-ghost" onclick="go('dashboard')">Cancel</button>
+      <button class="btn-primary" onclick="submitRating()">Save Rating</button>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p><strong>RSA Performance Metrics System</strong> — a personal prototype for AI-enabled operations performance coaching.</p>
+  <div class="foot-actions">
+    <button class="btn-ghost btn-sm" onclick="exportData()">Export data</button>
+    <button class="btn-ghost btn-sm" onclick="document.getElementById('importFile').click()">Import data</button>
+    <button class="btn-ghost btn-sm" onclick="resetDemo()">Reset to demo data</button>
+  </div>
+  <input type="file" id="importFile" accept="application/json" style="display:none">
+  <p class="fine">Inspired by frontline rental car operations. Not an official product of, and not affiliated with, any company. Runs entirely in your browser.</p>
+</footer>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+"use strict";
+
+/* ===================== MODEL ===================== */
+var CATS=[
+  {key:"customerInteraction",label:"Customer Interaction",abbr:"CI",weight:.20},
+  {key:"upsellCompliance",   label:"Upselling Compliance",abbr:"UC",weight:.25},
+  {key:"productKnowledge",   label:"Product Knowledge",   abbr:"PK",weight:.15},
+  {key:"transparencyEthics", label:"Transparency & Ethics",abbr:"TE",weight:.20},
+  {key:"efficiency",         label:"Efficiency",          abbr:"EF",weight:.10},
+  {key:"teamCollab",         label:"Team Collaboration",  abbr:"TC",weight:.10}
+];
+var CHECKLIST=[
+  "Greeted customer within 10 seconds",
+  "Verified ID & payment clearly",
+  "Explained insurance options neutrally",
+  "Explained fuel/EV policy accurately",
+  "Offered upgrade only if beneficial",
+  "Reviewed total cost before payment",
+  "Closed courteously & asked for questions"
+];
+var LS_KEY="rsa_public_demo_records_v1", LS_AIKEY="rsa_pms_openai_key", LS_AIMODEL="rsa_pms_openai_model";
+
+function computeOverall(s){
+  var t=0; for(var i=0;i<CATS.length;i++) t+=(s[CATS[i].key]/10)*CATS[i].weight;
+  return +(t*100).toFixed(1);
+}
+function scoreClass(v){ return "c"+Math.max(0,Math.min(10,Math.round(v))); }
+function statusOf(o){ return o>=85?["Excellent","b-exc"]:o>=70?["On Track","b-ok"]:["Needs Coaching","b-needs"]; }
+function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+
+/* ---- deterministic sample data ---- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function buildSample(){
+  var rng=mulberry32(20260522), now=Date.now(), recs=[];
+  var profiles=[
+    {name:"Sample Associate 1",          n:4,chk:.95,base:{customerInteraction:9.4,upsellCompliance:9.6,productKnowledge:9.2,transparencyEthics:9.5,efficiency:9.1,teamCollab:9.3}},
+    {name:"Sample Associate 2",      n:3,chk:.91,base:{customerInteraction:8.9,upsellCompliance:8.7,productKnowledge:9.0,transparencyEthics:8.8,efficiency:8.6,teamCollab:9.1}},
+    {name:"Sample Associate 3",  n:3,chk:.88,base:{customerInteraction:8.6,upsellCompliance:8.4,productKnowledge:8.7,transparencyEthics:8.5,efficiency:8.3,teamCollab:8.6}},
+    {name:"Sample Associate 4",      n:3,chk:.82,base:{customerInteraction:8.4,upsellCompliance:6.0,productKnowledge:8.2,transparencyEthics:8.5,efficiency:8.7,teamCollab:8.1}},
+    {name:"Sample Associate 5",     n:3,chk:.78,base:{customerInteraction:7.9,upsellCompliance:7.7,productKnowledge:8.0,transparencyEthics:7.8,efficiency:6.3,teamCollab:7.6}},
+    {name:"Sample Associate 6",   n:3,chk:.74,base:{customerInteraction:7.6,upsellCompliance:7.7,productKnowledge:6.3,transparencyEthics:7.5,efficiency:7.8,teamCollab:7.4}},
+    {name:"Sample Associate 7",n:4,chk:.62,base:{customerInteraction:6.1,upsellCompliance:5.4,productKnowledge:6.8,transparencyEthics:5.8,efficiency:7.3,teamCollab:6.4}}
+  ];
+  profiles.forEach(function(p){
+    for(var i=0;i<p.n;i++){
+      var scores={};
+      CATS.forEach(function(c){
+        var v=p.base[c.key]+(rng()*1.6-0.8);
+        scores[c.key]=Math.max(1,Math.min(10,Math.round(v)));
+      });
+      var checklist=CHECKLIST.map(function(){return rng()<p.chk;});
+      var daysBack=Math.floor(rng()*27)+1;
+      recs.push({id:"s"+recs.length,name:p.name,
+        timestamp:new Date(now-daysBack*86400000).toISOString(),
+        scores:scores,checklist:checklist,customersServed:Math.floor(rng()*14)+8,
+        notes:"",overall:computeOverall(scores)});
+    }
+  });
+  return recs;
+}
+
+var RECORDS=[];
+function loadRecords(){
+  try{ var r=localStorage.getItem(LS_KEY); if(r){ var p=JSON.parse(r); if(Array.isArray(p)&&p.length) return p; } }catch(e){}
+  var s=buildSample(); try{ localStorage.setItem(LS_KEY,JSON.stringify(s)); }catch(e){}
+  return s;
+}
+function saveRecords(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(RECORDS)); }catch(e){} }
+function resetDemo(){
+  if(!confirm("Replace all current data with the demo sample?")) return;
+  RECORDS=buildSample(); saveRecords(); AI_CACHE={team:null,persons:{}};
+  renderDashboard(); go("dashboard"); toast("Demo data restored");
+}
+function exportData(){
+  try{
+    var blob=new Blob([JSON.stringify(RECORDS,null,2)],{type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="rsa-pms-data.json"; document.body.appendChild(a); a.click(); a.remove();
+    toast("Data exported");
+  }catch(e){ toast("Export failed"); }
+}
+document.getElementById("importFile").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      var arr=JSON.parse(fr.result);
+      if(!Array.isArray(arr)||!arr.length) throw 0;
+      if(!confirm("Import "+arr.length+" records? This replaces current data.")) return;
+      RECORDS=arr; saveRecords(); AI_CACHE={team:null,persons:{}};
+      renderDashboard(); go("dashboard"); toast("Imported "+arr.length+" records");
+    }catch(err){ alert("That file is not valid RSA-PMS data."); }
+  };
+  fr.readAsText(f); e.target.value="";
+});
+
+/* ===================== RULES-BASED AI ENGINE ===================== */
+var Coach=(function(){
+  var BELOW=7, STRONG=8;
+  var OPP={
+    transparencyEthics:"Coaching on pricing clarity and accurate policy explanation (Transparency & Ethics)",
+    efficiency:"Coaching on process speed and workflow efficiency (Efficiency)",
+    upsellCompliance:"Coaching on customer-focused, needs-based upgrade offers (Upselling Compliance)",
+    customerInteraction:"Coaching on customer engagement, greeting standards and rapport (Customer Interaction)",
+    productKnowledge:"Coaching on product knowledge and accurate policy detail (Product Knowledge)",
+    teamCollab:"Coaching on teamwork, collaboration and shift support (Team Collaboration)"
+  };
+  function forScores(scores,name){
+    name=name||"This associate";
+    var sc=CATS.map(function(c){return {key:c.key,label:c.label,value:+scores[c.key]||0};});
+    var have=sc.filter(function(s){return s.value>0;});
+    var below=have.filter(function(s){return s.value<BELOW;});
+    var strengths=have.filter(function(s){return s.value>STRONG;})
+      .map(function(s){return "Strong "+s.label+" ("+s.value.toFixed(1)+"/10)";});
+    if(!strengths.length) strengths.push("Maintains a consistent baseline across all categories");
+    var opps=[];
+    ["transparencyEthics","efficiency","upsellCompliance","customerInteraction","productKnowledge","teamCollab"]
+      .forEach(function(k){ var v=+scores[k]||0; if(v>0&&v<BELOW) opps.push(OPP[k]); });
+    if(!opps.length) opps.push("No critical coaching gaps — focus on sustaining current standards");
+    var risk=below.length>=2?"High":below.length===1?"Medium":"Low";
+    var action={
+      High:"Schedule a structured 1:1 coaching session within 5 business days and arrange a shadow shift with a top performer.",
+      Medium:"Hold a brief, targeted check-in this week on the flagged category, then reassess at the next rating cycle.",
+      Low:"Recognise performance and assign a stretch goal or peer-mentoring responsibility."
+    }[risk];
+    var low=have.length?have.reduce(function(a,b){return b.value<a.value?b:a;}):{label:"the lowest category"};
+    var note=risk==="High"
+      ? name+" has clear, addressable gaps; with focused support on "+low.label+", performance can improve quickly within one cycle."
+      : risk==="Medium"
+      ? name+" is performing solidly overall; a short, specific conversation on "+low.label+" should close the remaining gap."
+      : name+" is a dependable, consistent performer; consider stretch responsibilities and a peer-mentoring role.";
+    return {strengths:strengths,opportunities:opps,risk:risk,action:action,note:note};
+  }
+  function forTeam(list){
+    var counts={Low:0,Medium:0,High:0};
+    list.forEach(function(m){ counts[forScores(m.catAvg,m.name).risk]++; });
+    var tally={}; CATS.forEach(function(c){tally[c.label]=0;});
+    list.forEach(function(m){ CATS.forEach(function(c){
+      var v=+m.catAvg[c.key]||0; if(v>0&&v<BELOW) tally[c.label]++; }); });
+    var themes=Object.keys(tally).filter(function(k){return tally[k]>0;})
+      .sort(function(a,b){return tally[b]-tally[a];})
+      .map(function(k){return k+" — "+tally[k]+" associate"+(tally[k]>1?"s":"")+" below "+BELOW;});
+    var risk=counts.High>0?"High":counts.Medium>0?"Medium":"Low";
+    var strengths=[
+      counts.Low+" of "+list.length+" associates rated Low risk",
+      themes.length?"Top performers are available to support peer mentoring"
+                   :"No category is systematically weak across the team"
+    ];
+    var opps=themes.length?themes.map(function(t){return "Team focus area: "+t;})
+                          :["No team-wide coaching gaps identified this cycle"];
+    var action={
+      High:"Prioritise the High-risk associates this week and run a short team huddle on the most common focus area.",
+      Medium:"Address the flagged associates individually and reinforce standards in the next team briefing.",
+      Low:"Sustain current standards; use top performers to mentor and lift the overall baseline."
+    }[risk];
+    var note=themes.length
+      ? "The team's main coaching theme is "+themes[0].split(" — ")[0]+"; a focused group session plus targeted 1:1s will lift overall results."
+      : "The team is performing consistently; the priority is sustaining standards and building depth through mentoring.";
+    return {strengths:strengths,opportunities:opps,risk:risk,action:action,note:note,counts:counts};
+  }
+  return {forScores:forScores,forTeam:forTeam};
+})();
+
+/* ===================== COACHING CARD ===================== */
+function coachCard(o,title,meta,rightHTML,foot){
+  var st=["strengths","opportunities","risk","action","note"];
+  for(var i=0;i<st.length;i++) if(o[st[i]]==null) o[st[i]]= st[i]==="risk"?"Low":(st[i]==="action"||st[i]==="note"?"":[]);
+  return '<div class="coach">'+
+    '<div class="coach-head"><div><h3>'+esc(title)+'</h3>'+(meta?'<div class="m">'+esc(meta)+'</div>':'')+'</div>'+
+    '<div class="coach-head-right">'+(rightHTML||'')+'</div></div>'+
+    '<div class="coach-grid">'+
+      '<div><h4>Strengths</h4><ul class="list good">'+
+        [].concat(o.strengths).map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ul></div>'+
+      '<div><h4>Coaching Opportunities</h4><ul class="list watch">'+
+        [].concat(o.opportunities).map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul></div>'+
+    '</div>'+
+    '<div class="coach-row">'+
+      '<div class="coach-risk"><span class="rk-lab">Risk Level</span>'+
+        '<span class="badge lg b-'+String(o.risk).toLowerCase()+'">'+esc(o.risk)+'</span></div>'+
+      '<div class="coach-act"><span class="rk-lab">Suggested Manager Action</span><p>'+esc(o.action)+'</p></div>'+
+    '</div>'+
+    '<blockquote class="coach-note"><span class="q">\u201c</span>'+esc(o.note)+'</blockquote>'+
+    '<p class="coach-foot">'+foot+'</p>'+
+  '</div>';
+}
+function loadingCard(title,meta){
+  return '<div class="coach"><div class="coach-head"><div><h3>'+esc(title)+'</h3>'+
+    (meta?'<div class="m">'+esc(meta)+'</div>':'')+'</div>'+
+    '<div class="coach-head-right"><span class="ai-tag live">Live AI</span></div></div>'+
+    '<div class="coach-loading"><div class="spinner"></div>Generating AI coaching…</div></div>';
+}
+function genBtn(handler){ return ""; }
+
+var AI_KEY="", AI_MODEL="";
+var AI_CACHE={team:null,persons:{}};
+function loadAI(){}
+/* ===================== AGGREGATION ===================== */
+function avg(a){ return a.length? a.reduce(function(x,y){return x+y;},0)/a.length : 0; }
+function inRange(ts,range){
+  if(range==="all") return true;
+  return new Date(ts).getTime()>=Date.now()-(+range)*86400000;
+}
+function aggregate(records){
+  var map={};
+  records.forEach(function(r){ (map[r.name]=map[r.name]||[]).push(r); });
+  return Object.keys(map).map(function(name){
+    var rows=map[name].slice().sort(function(a,b){return new Date(b.timestamp)-new Date(a.timestamp);});
+    var catAvg={};
+    CATS.forEach(function(c){
+      var vals=rows.map(function(r){return r.scores&&r.scores[c.key]!=null?+r.scores[c.key]:null;})
+        .filter(function(v){return v!=null&&isFinite(v);});
+      catAvg[c.key]=vals.length?avg(vals):0;
+    });
+    var totalChk=rows.reduce(function(a,r){return a+((r.checklist||[]).length||0);},0);
+    var okChk=rows.reduce(function(a,r){return a+((r.checklist||[]).filter(Boolean).length||0);},0);
+    return {name:name,rows:rows,count:rows.length,catAvg:catAvg,
+      overall:avg(rows.map(function(r){return +r.overall||0;})),
+      checklistPct:totalChk?100*okChk/totalChk:0,
+      last:rows[0].timestamp,
+      customers:rows.reduce(function(a,r){return a+(+r.customersServed||1);},0)};
+  }).sort(function(a,b){return b.overall-a.overall;});
+}
+
+/* ===================== VIEWS ===================== */
+var dashRange="30", LAST_AGG=null;
+function go(view){
+  ["dashboard","detail","rate"].forEach(function(v){
+    document.getElementById("view-"+v).classList.toggle("hidden",v!==view);
+  });
+  document.getElementById("navDash").classList.toggle("active",view==="dashboard");
+  window.scrollTo(0,0);
+  if(view==="rate") buildRateForm();
+}
+function teamMeta(agg){
+  var c={Low:0,Medium:0,High:0};
+  agg.forEach(function(a){ c[Coach.forScores(a.catAvg,a.name).risk]++; });
+  return "Selected range \u00b7 "+agg.length+" associates \u00b7 "+
+    c.High+" High / "+c.Medium+" Medium / "+c.Low+" Low risk";
+}
+function renderTeamCoachRules(agg){
+  var c=Coach.forTeam(agg);
+  document.getElementById("teamCoach").innerHTML=coachCard(c,"Team Coaching Summary",teamMeta(agg),
+    '<span class="ai-tag">Built-in AI</span>'+genBtn("aiCoachTeam()"),
+    "Explainable, rules-based analysis — instant and always available. Public demo uses local rules only.");
+}
+
+function renderDashboard(){
+  var q=(document.getElementById("search").value||"").toLowerCase();
+  var rows=RECORDS.filter(function(r){return inRange(r.timestamp,dashRange);});
+  var agg=aggregate(rows);
+  LAST_AGG=agg;
+  var shown=agg.filter(function(a){return a.name.toLowerCase().indexOf(q)>=0;});
+
+  /* KPIs */
+  var n=agg.length, teamAvg=n?avg(agg.map(function(a){return a.overall;})):0;
+  var exc=agg.filter(function(a){return a.overall>=85;}).length;
+  var need=agg.filter(function(a){return Coach.forScores(a.catAvg,a.name).risk==="High";}).length;
+  document.getElementById("kpis").innerHTML=[
+    {l:"Associates",v:n,s:"rated in range"},
+    {l:"Team Average",v:n?teamAvg.toFixed(0):"\u2014",s:"weighted 0\u2013100"},
+    {l:"Excellent",v:exc,s:"overall \u2265 85"},
+    {l:"Needs Coaching",v:need,s:"High AI risk"}
+  ].map(function(k){return '<div class="kpi"><div class="lab">'+k.l+'</div><div class="val">'+k.v+
+    '</div><div class="sub">'+k.s+'</div></div>';}).join("");
+
+  /* team coaching */
+  if(!agg.length){
+    document.getElementById("teamCoach").innerHTML=
+      '<div class="card"><p class="note" style="margin:0">No ratings in this range. '+
+      'Add one with \u201c+ New Rating\u201d, or widen the date range.</p></div>';
+    document.getElementById("teamCats").innerHTML='<p class="note" style="margin:0">No data.</p>';
+  }else{
+    if(AI_CACHE.team){
+      document.getElementById("teamCoach").innerHTML=coachCard(AI_CACHE.team,"Team Coaching Summary",
+        teamMeta(agg),'<span class="ai-tag live">Live AI \u00b7 '+esc(AI_MODEL)+'</span>'+
+        '<button class="btn-ai" onclick="aiCoachTeam()">\u21bb Regenerate</button>',
+        "Generated live by "+esc(AI_MODEL)+" via your connected OpenAI key.");
+    }else{
+      renderTeamCoachRules(agg);
+    }
+    /* category breakdown */
+    var tc=document.getElementById("teamCats"); tc.innerHTML="";
+    CATS.forEach(function(c){
+      var v=avg(agg.map(function(a){return a.catAvg[c.key];}));
+      var lowN=agg.filter(function(a){return a.catAvg[c.key]>0&&a.catAvg[c.key]<7;}).length;
+      tc.innerHTML+='<div class="catbar">'+
+        '<span class="cn">'+c.label+'</span>'+
+        '<span class="track"><span class="fill '+scoreClass(v)+'" style="width:'+(v*10)+'%"></span></span>'+
+        '<span class="cv">'+v.toFixed(1)+(lowN?' <span class="sm">'+lowN+' low</span>':'')+'</span></div>';
+    });
+  }
+
+  /* roster */
+  var tb=document.getElementById("rosterBody"); tb.innerHTML="";
+  shown.forEach(function(a){
+    var st=statusOf(a.overall), risk=Coach.forScores(a.catAvg,a.name).risk;
+    var tr=document.createElement("tr");
+    tr.className="clickable";
+    tr.onclick=function(){ renderDetail(a.name); };
+    var cells='<td><span class="name">'+esc(a.name)+'</span></td>'+
+      '<td><span class="score '+scoreClass(a.overall/10)+'">'+a.overall.toFixed(0)+'</span></td>'+
+      '<td><span class="badge '+st[1]+'">'+st[0]+'</span></td>'+
+      '<td><span class="badge b-'+risk.toLowerCase()+'">'+risk+'</span></td>';
+    CATS.forEach(function(c){
+      var v=a.catAvg[c.key];
+      cells+='<td><span class="score '+scoreClass(v)+'">'+v.toFixed(1)+'</span></td>';
+    });
+    cells+='<td>'+a.checklistPct.toFixed(0)+'%</td><td>'+a.count+'</td><td>'+a.last.slice(0,10)+'</td>';
+    tr.innerHTML=cells; tb.appendChild(tr);
+  });
+  document.getElementById("rosterEmpty").style.display=shown.length?"none":"block";
+}
+
+function renderDetail(name){
+  var rows=RECORDS.filter(function(r){return r.name===name;})
+    .sort(function(a,b){return new Date(b.timestamp)-new Date(a.timestamp);});
+  if(!rows.length){ go("dashboard"); return; }
+  var a=aggregate(rows)[0];
+
+  document.getElementById("dName").textContent=name;
+  var st=statusOf(a.overall);
+  document.getElementById("dMeta").innerHTML=
+    '<span class="score '+scoreClass(a.overall/10)+'" style="margin-right:8px">'+a.overall.toFixed(0)+'</span>'+
+    '<span class="badge '+st[1]+'">'+st[0]+'</span>&nbsp;&nbsp;'+a.count+' rating'+(a.count>1?'s':'')+
+    ' \u00b7 '+a.customers+' customers \u00b7 last rated '+a.last.slice(0,10);
+
+  /* coaching */
+  if(AI_CACHE.persons[name]){
+    document.getElementById("dCoach").innerHTML=coachCard(AI_CACHE.persons[name],
+      "AI Coaching Summary — "+name,"Based on "+a.count+" rating"+(a.count>1?"s":""),
+      '<span class="ai-tag live">Live AI \u00b7 '+esc(AI_MODEL)+'</span>'+
+      '<button class="btn-ai" onclick="aiCoachPerson(\''+name.replace(/'/g,"\\'")+'\')">\u21bb Regenerate</button>',
+      "Generated live by "+esc(AI_MODEL)+" via your connected OpenAI key.");
+  }else{
+    var c=Coach.forScores(a.catAvg,name);
+    document.getElementById("dCoach").innerHTML=coachCard(c,"AI Coaching Summary — "+name,
+      "Based on "+a.count+" rating"+(a.count>1?"s":""),
+      '<span class="ai-tag">Built-in AI</span>'+genBtn("aiCoachPerson('"+name.replace(/'/g,"\\'")+"')"),
+      "Explainable, rules-based analysis. Public demo uses local rules only.");
+  }
+
+  /* category bars */
+  var cat=document.getElementById("dCats"); cat.innerHTML="";
+  CATS.forEach(function(cc){
+    var v=a.catAvg[cc.key];
+    cat.innerHTML+='<div class="catbar">'+
+      '<span class="cn">'+cc.label+' <span class="note">('+(cc.weight*100)+'%)</span></span>'+
+      '<span class="track"><span class="fill '+scoreClass(v)+'" style="width:'+(v*10)+'%"></span></span>'+
+      '<span class="cv">'+v.toFixed(1)+'</span></div>';
+  });
+
+  /* checklist */
+  var ch=document.getElementById("dChecks"); ch.innerHTML="";
+  CHECKLIST.forEach(function(item,i){
+    var tot=rows.reduce(function(x,r){return x+((r.checklist||[]).length>i?1:0);},0);
+    var ok=rows.reduce(function(x,r){return x+((r.checklist||[])[i]?1:0);},0);
+    var pct=tot?100*ok/tot:0;
+    ch.innerHTML+='<div class="catbar" style="grid-template-columns:1fr 90px 46px">'+
+      '<span class="cn">'+item+'</span>'+
+      '<span class="track"><span class="fill '+scoreClass(pct/10)+'" style="width:'+pct+'%"></span></span>'+
+      '<span class="cv">'+pct.toFixed(0)+'%</span></div>';
+  });
+
+  /* trend */
+  document.getElementById("dSpark").innerHTML=
+    sparkline(rows.slice().reverse().map(function(r){return +r.overall||0;}));
+
+  /* history */
+  var hb=document.getElementById("dHistory"); hb.innerHTML="";
+  rows.forEach(function(r){
+    var s=r.scores||{};
+    var cells='<td>'+(r.timestamp||"").slice(0,10)+'</td>'+
+      '<td><span class="score '+scoreClass((+r.overall||0)/10)+'">'+(+r.overall||0).toFixed(0)+'</span></td>';
+    CATS.forEach(function(c){
+      var v=+s[c.key]||0;
+      cells+='<td><span class="score '+scoreClass(v)+'">'+v.toFixed(0)+'</span></td>';
+    });
+    var done=(r.checklist||[]).filter(Boolean).length;
+    cells+='<td>'+done+'/'+(r.checklist||[]).length+'</td><td>'+(+r.customersServed||1)+'</td>'+
+      '<td>'+(r.notes?esc(r.notes):'<span class="note">\u2014</span>')+'</td>';
+    var tr=document.createElement("tr"); tr.innerHTML=cells; hb.appendChild(tr);
+  });
+
+  go("detail");
+}
+
+function sparkline(values){
+  if(values.length<2) return '<p class="note" style="margin:0">Add more ratings to see a trend.</p>';
+  var w=560,h=110,pad=8;
+  var step=(w-pad*2)/(values.length-1);
+  var pts=values.map(function(v,i){
+    return [pad+i*step,h-pad-(Math.max(0,Math.min(100,v))/100)*(h-pad*2)];
+  });
+  var line=pts.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" ");
+  var area=line+" L "+pts[pts.length-1][0].toFixed(1)+" "+(h-pad)+" L "+pts[0][0].toFixed(1)+" "+(h-pad)+" Z";
+  var dots=pts.map(function(p){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+
+    '" r="3.3" fill="#3f6fd1" stroke="#ffffff" stroke-width="2"/>';}).join("");
+  return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" style="overflow:visible">'+
+    '<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="#3f6fd1" stop-opacity=".22"/>'+
+    '<stop offset="1" stop-color="#3f6fd1" stop-opacity="0"/></linearGradient></defs>'+
+    '<path d="'+area+'" fill="url(#sg)"/>'+
+    '<path d="'+line+'" fill="none" stroke="#3f6fd1" stroke-width="2.4" '+
+    'stroke-linecap="round" stroke-linejoin="round"/>'+dots+'</svg>';
+}
+
+/* ===================== RATE FORM ===================== */
+function buildRateForm(){
+  var names={}; RECORDS.forEach(function(r){names[r.name]=1;});
+  document.getElementById("nameList").innerHTML=
+    Object.keys(names).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join("");
+  var box=document.getElementById("rCats"); box.innerHTML="";
+  CATS.forEach(function(c){
+    var chips="";
+    for(var v=1;v<=10;v++){
+      chips+='<input type="radio" name="rc_'+c.key+'" id="rc_'+c.key+'_'+v+'" value="'+v+'"'+
+        (v===7?' checked':'')+'>'+
+        '<label for="rc_'+c.key+'_'+v+'" class="c'+v+'">'+v+'</label>';
+    }
+    var div=document.createElement("div");
+    div.className="rate-cat";
+    div.innerHTML='<div class="cl">'+c.label+'<span class="w">weight '+(c.weight*100)+'%</span></div>'+
+      '<div class="chips">'+chips+'</div>';
+    box.appendChild(div);
+  });
+  box.onchange=updateProjection;
+  var cb=document.getElementById("rChecks"); cb.innerHTML="";
+  CHECKLIST.forEach(function(item,i){
+    cb.innerHTML+='<label class="chk"><input type="checkbox" id="rchk_'+i+'"><span>'+item+'</span></label>';
+  });
+  document.getElementById("rName").value="";
+  document.getElementById("rCust").value="1";
+  document.getElementById("rNotes").value="";
+  updateProjection();
+}
+function readRateScores(){
+  var s={};
+  CATS.forEach(function(c){
+    var el=document.querySelector('input[name="rc_'+c.key+'"]:checked');
+    s[c.key]=el?+el.value:7;
+  });
+  return s;
+}
+function updateProjection(){
+  var o=computeOverall(readRateScores());
+  document.getElementById("rProj").textContent=o.toFixed(0);
+  document.getElementById("rProjStatus").textContent=statusOf(o)[0];
+}
+function submitRating(){
+  var name=(document.getElementById("rName").value||"").trim();
+  if(!name){ alert("Please enter an associate name."); return; }
+  var scores=readRateScores();
+  RECORDS.push({
+    id:"r"+Date.now(),name:name,timestamp:new Date().toISOString(),scores:scores,
+    checklist:CHECKLIST.map(function(_,i){return document.getElementById("rchk_"+i).checked;}),
+    customersServed:Math.max(1,+document.getElementById("rCust").value||1),
+    notes:(document.getElementById("rNotes").value||"").trim(),
+    overall:computeOverall(scores)
+  });
+  saveRecords();
+  AI_CACHE={team:null,persons:{}};
+  renderDashboard(); go("dashboard");
+  toast("Rating saved for "+name);
+}
+
+/* ===================== MISC ===================== */
+function toast(msg){
+  var t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t);
+  t._t=setTimeout(function(){t.classList.remove("show");},2200);
+}
+document.querySelectorAll(".range-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".range-btn").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    dashRange=b.dataset.range;
+    AI_CACHE.team=null;
+    renderDashboard();
+  });
+});
+document.getElementById("search").addEventListener("input",renderDashboard);
+
+/* ===================== INIT ===================== */
+RECORDS=loadRecords();
+loadAI();
+renderDashboard();
+go("dashboard");
+</script>
+</body>
+</html>
