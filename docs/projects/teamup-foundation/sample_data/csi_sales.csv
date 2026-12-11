@@ -1,0 +1,4 @@
+agent_id,country,mnemonic,performance_period,sales_eligible
+12345,US,SMP-AIR,2026-P05,8
+67890,US,SMP-CITY-A,2026-P05,5
+24680,CA,SMP-CITY-B,2026-P05,11
