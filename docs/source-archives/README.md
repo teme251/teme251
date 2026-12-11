@@ -1,8 +1,8 @@
-# Sanitized project source archives
+# Project source organization
 
-These downloadable source snapshots were prepared from the project archives supplied for the portfolio.
+The project pages link to browsable GitHub source repositories and project folders rather than downloadable ZIP archives.
 
-- **TeamUP — Rental Sales Agent Performance & Coaching:** [Download source archive](teamup-rental-sales-agent-coaching-source.zip). This contains the recovered Python normalization and coaching foundation, fictional sample data, tests, and technical specifications. The supplied archive did not include the advanced React dashboard.
-- **Workforce Intelligence & Predictive Recruitment Forecasting:** [Download source archive](workforce-intelligence-original-source.zip). This contains the recovered original Flask/Jinja application, frontend assets, analytical models, preprocessing, and validation code. Employer datasets, private crosswalks, internal deployment artifacts, and employer-specific baseline figures are excluded.
+- **TeamUP — Rental Sales Agent Performance & Coaching:** The recovered Python coaching foundation is published as individual files under [docs/projects/teamup-foundation](../projects/teamup-foundation/). Its front-end prototypes are maintained in the [Rental Sales Agent Monitor](https://github.com/teme251/rsa-monitor), [Operations Portal](https://github.com/teme251/rsa-ops-portal-v3), and [Performance Metrics](https://github.com/teme251/RSA-PMS-v3) repositories.
+- **Workforce Intelligence & Predictive Recruitment Forecasting:** The public project record is under [docs/projects/workforce-intelligence](../projects/workforce-intelligence/). The recovered Flask/Jinja source is still being organized into individual browsable files; no downloadable archive is published.
 
-These are source-code snapshots, not hosted application demos. The workforce application requires a compatible synthetic processed-data pack to run all pages. The TeamUP archive contains the Python coaching foundation, not the missing React interface.
+Only synthetic examples should be published. Employer datasets, employee/candidate records, private crosswalks, internal deployment details, and credentials are excluded.
