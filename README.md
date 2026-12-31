@@ -1,47 +1,90 @@
 <p align="center">
-  <img src="./docs/assets/teme-portrait-color.webp" alt="Portrait of Teme Wold" width="210">
+  <img src="./docs/assets/teme-portrait-color.webp" alt="Portrait of Teme Wold" width="170">
 </p>
 
 <h1 align="center">Teme Wold</h1>
-<p align="center"><strong>AI Engineer</strong></p>
-<p align="center">I combine applied AI, software engineering, and entrepreneurial thinking to turn ideas into working products. My strength is connecting technical possibilities with real human and business needs—defining the problem, designing the solution, and building the software that brings it to life.</p>
+<p align="center"><strong>AI Engineer · Enterprise AI Enablement · Intelligent Automation</strong></p>
+
+<p align="center">I build applied AI and software systems that turn complex data into decisions people can understand, validate, and act on.</p>
+
 <p align="center">
-  <a href="https://teme251.github.io/teme251/">Explore the interactive portfolio</a> ·
+  Atlanta, GA · M.S. Software Engineering (Artificial Intelligence), Kennesaw State University
+</p>
+<p align="center">
+  <a href="https://teme251.github.io/teme251/"><strong>Interactive portfolio</strong></a> ·
   <a href="https://www.linkedin.com/in/teme251/">LinkedIn</a> ·
   <a href="mailto:pmtemesgen@icloud.com">Email</a>
 </p>
 
-## AI and data projects
+---
 
-My work connects software engineering to operational decisions. Start with these two projects, then explore applied ML, AI applications, and public prototypes:
+## Selected enterprise AI work
 
-| Flagship project | What I built |
+During my headquarters AI Enablement assignment at **Avis Budget Group**, I worked on workforce forecasting and AI-assisted performance coaching. I bring both software engineering and field operations leadership to this work: understanding the business problem, designing the technical workflow, validating outputs, and supporting the people who use them.
+
+### Glass Box — US Field Recruitment Forecasting
+
+**Problem:** Translate staffing demand, reliable headcount, turnover, and recruiting-funnel fallout into explainable hiring recommendations.
+
+**Engineering:** Built a Flask-based decision-support workflow with analytical preprocessing, hiring recommendations, rolling-origin validation, and a regional manager review process. The portfolio case study documents 284/284 automated tests passing at handover; automated source-system APIs and scheduled refresh were not yet implemented.
+
+**Stack:** Python · Flask · Jinja · JavaScript · forecasting validation · Excel/CSV reporting
+
+[**Interactive demo**](https://teme251.github.io/teme251/demos/workforce/) · [Case study](https://teme251.github.io/teme251/project-forecast.html) · [Selected Python source & architecture](https://github.com/teme251/teme251/tree/main/docs/projects/workforce-intelligence)
+
+### TeamUP — AI Coaching Automation & Performance Intelligence
+
+**Problem:** Bring fragmented performance signals, service observations, and coaching actions into a usable manager workflow.
+
+**Engineering:** Built a React/TypeScript and Flask API demonstration alongside a Python data-normalization and coaching foundation. The workflow supports role-scoped reviews, structured observations, coaching plans, goals, and follow-ups. The published Python foundation includes synthetic inputs, a mock coaching path, and tests.
+
+**Stack:** Python · Flask · React · TypeScript · data pipelines · structured prompting · testing
+
+[**Interactive demo**](https://teme251.github.io/teme251/demos/teamup/) · [Case study](https://teme251.github.io/teme251/project-coaching.html) · [Python source, sample data & local run instructions](https://github.com/teme251/teme251/tree/main/docs/projects/teamup-foundation)
+
+> These are employer-related projects. Public demos use fictional records, and linked source is limited to the already-published project snapshots. Full employer applications, operational datasets, credentials, and production integrations are not shared here. Neither demo is a live production system or a claim of completed production AI deployment.
+
+## Engineering portfolio
+
+| Project | Engineering focus |
 | --- | --- |
-| **[01 · US Workforce Forecasting & Decision Support](https://teme251.github.io/teme251/project-forecast.html)** · Avis Budget Group | A workforce planning application that connects recruitment forecasting with explainable analytical outputs and structured human review. The project focuses on translating forecasts into a coherent decision-support experience for hiring decisions. |
-| **[02 · AI-Assisted Performance Intelligence & Coaching](https://teme251.github.io/teme251/project-coaching.html)** · Avis Budget Group | An AI-assisted coaching prototype that connects performance analytics, role-based information access, and managerial review. The project focuses on bringing performance signals into the context of coaching decisions through an integrated application experience. |
+| [Student Outcomes Modeling & Pattern Discovery](https://teme251.github.io/teme251/project-student.html) | Python, scikit-learn, Streamlit; feature preparation, predictive model evaluation, clustering, anomaly analysis |
+| [Foster Caregiver Conversational AI Support](https://teme251.github.io/teme251/project-foster.html) | Domain-focused Q&A for Angels Among Us Pet Rescue; contextual responses, follow-up interaction, evaluation |
+| [Digital Asset Data Integration & Ranking Analytics](https://teme251.github.io/teme251/project-crypto.html) | API integration, ranking logic, structured data, analytical interfaces |
+| [MaxFit Conversational AI for Fitness Guidance](https://teme251.github.io/teme251/project-maxfit.html) | Conversational AI prototype; question interpretation, response relevance, focused follow-up |
 
-The Avis projects are employer work. Their code and data are private. [Explore the project directory](https://teme251.github.io/teme251/projects.html)
+[View all projects](https://teme251.github.io/teme251/projects.html)
 
-### Applied machine learning, data engineering & conversational AI
+## Public code & runnable examples
 
-| Project | Focus |
+The [RSA Operational Analytics & Performance Review](https://teme251.github.io/teme251/project-rsa.html) family demonstrates the observation-to-reporting workflow through three related front-end prototypes.
+
+| Repository | What to inspect |
 | --- | --- |
-| **[Student Outcomes Modeling & Pattern Discovery](https://teme251.github.io/teme251/project-student.html)** | An applied machine-learning study combining predictive modeling with unsupervised pattern discovery. The workflow connects feature preparation, model evaluation, clustering, and anomaly analysis to interpretable exploration of student assessment data. |
-| **[Foster Caregiver Conversational AI Support](https://teme251.github.io/teme251/project-foster.html)** | A domain-focused conversational AI prototype for Angels Among Us Pet Rescue, designed to connect caregiver questions with context-relevant guidance. The work centers on response relevance, dialogue design, and clear boundaries for an applied support experience. |
-| **[Digital Asset Data Integration & Ranking Analytics](https://teme251.github.io/teme251/project-crypto.html)** | An API-driven analytical application that transforms cryptocurrency market data into a ranked, inspectable information product. The architecture separates data acquisition, ranking rules, and presentation to make the analytical workflow easier to reason about. |
-| **[MaxFit Conversational AI for Fitness Guidance](https://teme251.github.io/teme251/project-maxfit.html)** | A conversational AI prototype exploring how fitness questions can be translated into focused, understandable responses. The project examines question interpretation, response quality, and follow-up interaction within a clearly defined application domain. |
+| [RSA Monitor](https://github.com/teme251/rsa-monitor) | Weighted scorecards, searchable records, individual coaching context. Standalone sample-data demo; no backend required. |
+| [RSA Operations Portal](https://github.com/teme251/rsa-ops-portal-v3) | Structured form state, checklist validation, JSON submission contract. Compatible backend required for submission. |
+| [RSA Performance Metrics](https://github.com/teme251/RSA-PMS-v3) | Date filtering, category aggregates, individual trends with Chart.js. Compatible backend required for record retrieval. |
 
-## Public code
+## Technical capabilities
 
-The **[RSA Operational Analytics & Performance Review](https://teme251.github.io/teme251/project-rsa.html)** project family explores observation capture, performance analysis, and coaching review through three related front-end prototypes.
-
-| Repository | Explore |
+| Domain | Tools & experience |
 | --- | --- |
-| **[RSA Monitor](https://github.com/teme251/rsa-monitor)** | Weighted scorecards, searchable and sortable records, and individual coaching context. |
-| **[RSA Ops Portal v3](https://github.com/teme251/rsa-ops-portal-v3)** | Structured observation capture, category ratings, checklist responses, and JSON submission. |
-| **[RSA Performance Metrics v3](https://github.com/teme251/RSA-PMS-v3)** | Date-range analysis, category aggregates, checklist completion, and Chart.js trend views. |
+| Applied AI / ML | Python, scikit-learn, feature engineering, model evaluation, clustering, anomaly detection, conversational AI |
+| Software engineering | Flask, React, TypeScript, JavaScript, HTML/CSS, API integration |
+| Data & analytics | SQL, structured data contracts, ETL and normalization, forecasting, Streamlit, Chart.js |
+| Engineering practices | Git/GitHub, AWS, automated testing, reproducibility checks, validation, documentation, AI-assisted development |
 
-### Recent public code updates
+## Experience & education
+
+- **Avis Budget Group** — operations leadership and headquarters AI Enablement; workforce planning, performance intelligence, and workflow automation.
+- **Sapphirus Systems** — AI and software engineering experience.
+- **Priority Parking Solutions** — entrepreneurship, customer-facing service operations, and team leadership.
+- **Kennesaw State University** — M.S. Software Engineering, AI concentration (2024); B.S. Software Engineering.
+
+[Explore my professional background](https://teme251.github.io/teme251/background.html)
+
+<details>
+<summary><strong>Recent public code updates</strong></summary>
 
 <!-- ACTIVITY:START -->
 | Project | Last public update | Commit |
@@ -53,27 +96,19 @@ The **[RSA Operational Analytics & Performance Review](https://teme251.github.io
 
 <sub>This section refreshes weekly from the three public repositories above.</sub>
 
-## About me
+</details>
 
-I hold an **M.S. in Software Engineering with an AI concentration** from Kennesaw State University. My path spans building software, leading teams, and creating tools for the people making decisions in the field. That perspective shapes the way I work: understand the need, make the logic clear, and build for use.
+<details>
+<summary><strong>Creative AI — QENÉ &amp; CODE</strong></summary>
 
-### Engineering capabilities & toolkit
+A 13-track Ethiopian music and visual storytelling project under the artist name Teme251, combining personal writing, creative direction, and AI-enabled production.
 
-| Area | Focus | Tools |
-| --- | --- | --- |
-| Applied machine learning | Feature preparation, model evaluation, clustering, anomaly analysis | Python, scikit-learn, Streamlit |
-| Application engineering | Application logic, web interfaces, API integration | Python, JavaScript, React, Flask, HTML, CSS |
-| Data & visualization | Structured data contracts and reporting interfaces | SQL, JSON, APIs, Chart.js |
-| Cloud & development workflow | Cloud tooling, version control, AI-assisted development | AWS, Git, GitHub, Kiro |
+[Project overview](https://teme251.github.io/teme251/music.html) · [Apple Music](https://music.apple.com/album/6803089269) · [YouTube](https://www.youtube.com/channel/UCIlEJD_ez00ATB5yejwNp7w)
 
-**AI-assisted workflow:** Claude · ChatGPT / Codex. **Creative production:** Suno · Higgsfield.
+</details>
 
-My background includes entrepreneurship at **Priority Parking Solutions**, AI/software experience at **Sapphirus Systems**, and operations leadership and an **AI Enablement assignment at Avis Budget Group**.
+---
 
-[Explore experience, capabilities, and education](https://teme251.github.io/teme251/background.html)
+**Let's connect.** I'm interested in applied AI, enterprise AI enablement, intelligent automation, and software that helps people make better decisions.
 
-## Creative AI
-
-**[QENÉ & CODE](https://teme251.github.io/teme251/music.html)** is an AI-directed music and visual storytelling project under the artist name Teme251. The 13-track Ethiopian album connects personal writing, creative direction, AI-enabled production, and a cohesive visual identity.
-
-[Apple Music](https://music.apple.com/album/6803089269) · [YouTube](https://www.youtube.com/channel/UCIlEJD_ez00ATB5yejwNp7w) · [Instagram](https://www.instagram.com/teme251/) · [Facebook](https://www.facebook.com/Teme251/)
+[Portfolio](https://teme251.github.io/teme251/) · [LinkedIn](https://www.linkedin.com/in/teme251/) · [Email](mailto:pmtemesgen@icloud.com)
