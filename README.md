@@ -44,6 +44,12 @@ During my headquarters AI Enablement assignment at **Avis Budget Group**, I work
 
 > These are employer-related projects. Public demos use fictional records, and linked source is limited to the already-published project snapshots. Full employer applications, operational datasets, credentials, and production integrations are not shared here. Neither demo is a live production system or a claim of completed production AI deployment.
 
+## Runnable Python / applied ML example
+
+**[Student Outcomes Modeling — reproducible ML demo](https://github.com/teme251/Machine-leaning)** — a clean, AI-assisted portfolio companion to my original student modeling project. Run a seeded fictional dataset locally, compare linear regression, random forest and gradient boosting with five-fold cross-validation, evaluate on an independent holdout, and explore K-means clustering and Isolation Forest. Includes eight passing local unit tests, a JSON report and automated test workflow. Synthetic results are not real-world model performance.
+
+[Source & quick-start](https://github.com/teme251/Machine-leaning/tree/main/student_demo) · [Modeling code](https://github.com/teme251/Machine-leaning/blob/main/student_demo/modeling.py) · [Tests](https://github.com/teme251/Machine-leaning/blob/main/student_demo/test_modeling.py)
+
 ## Engineering portfolio
 
 | Project | Engineering focus |
